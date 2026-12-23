@@ -1,0 +1,243 @@
+<svg
+      xmlns="http://www.w3.org/2000/svg"
+      xmlns:xlink="http://www.w3.org/1999/xlink"
+      width="590"
+      height="272"
+      viewBox="0 0 590 272">
+
+      <title>04 / PROJECT   04</title>
+
+      <style>
+  text {
+    font-family: Arial, sans-serif;
+    fill: #edf1f6;
+  }
+
+  .bold {
+    font-weight: 700;
+  }
+
+  .mono, .drop {
+    font-family: monospace;
+    fill: #bdc9d8;
+  }
+
+  .muted {
+    fill: #8895a5;
+  }
+
+  .edge {
+    stroke-dasharray: 92 580;
+    animation: trace 20s linear infinite;
+  }
+
+  .bar {
+    animation: grow 1.4s ease-out;
+    transform-box: fill-box;
+    transform-origin: left;
+  }
+
+  .panel {
+    animation: reveal 1s ease-out;
+  }
+
+  .glitch {
+    opacity: 0;
+    animation: glitch 11s infinite;
+  }
+
+  .drop {
+    animation: rain 4s linear infinite;
+  }
+
+  .cell {
+    animation: appear 1.8s ease-out;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  @keyframes trace {
+    to {
+      stroke-dashoffset: -1344;
+    }
+  }
+
+  @keyframes grow {
+    from {
+      transform: scaleX(0.02);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      clip-path: polygon(
+        0 0, 12% 0, 0 100%, 0 100%
+      );
+    }
+
+    to {
+      clip-path: polygon(
+        0 0, 100% 0, 100% 100%, 0 100%
+      );
+    }
+  }
+
+  @keyframes glitch {
+    0%, 93%, 96%, 100% {
+      opacity: 0;
+    }
+
+    94% {
+      opacity: 0.4;
+      transform: translateX(6px);
+    }
+
+    95% {
+      opacity: 0.25;
+      transform: translateX(-4px);
+    }
+  }
+
+  @keyframes rain {
+    from {
+      transform: translate(15px, -58px);
+    }
+
+    to {
+      transform: translate(-15px, 58px);
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0.1;
+      transform: scale(0.5);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+    }
+
+    .drop {
+      opacity: 0;
+    }
+  }
+</style>
+
+      <defs>
+        <clipPath id="outline">
+          <path d="M1 1 H564 L589 26 V271 H26 L1 246 Z"/>
+        </clipPath>
+      </defs>
+
+      <path
+        d="M1 1 H564 L589 26 V271 H26 L1 246 Z"
+        fill="#10141a"
+        stroke="#596675"
+        stroke-width="2"
+      />
+
+      <g clip-path="url(#outline)">
+        <g class="panel">
+          
+    <text
+      x="30"
+      y="43"
+      font-size="19"
+      class="mono">
+      04 / PROJECT   04
+    </text>
+          
+      <path
+        d="M460 34 l10 -15"
+        stroke="#596675"
+        stroke-width="1.5"
+      />
+      <path
+        d="M471 34 l10 -15"
+        stroke="#596675"
+        stroke-width="1.5"
+      />
+      <path
+        d="M482 34 l10 -15"
+        stroke="#596675"
+        stroke-width="1.5"
+      />
+      <path
+        d="M493 34 l10 -15"
+        stroke="#596675"
+        stroke-width="1.5"
+      />
+      <path
+        d="M504 34 l10 -15"
+        stroke="#596675"
+        stroke-width="1.5"
+      />
+      <path
+        d="M515 34 l10 -15"
+        stroke="#596675"
+        stroke-width="1.5"
+      />
+      <path
+        d="M526 34 l10 -15"
+        stroke="#596675"
+        stroke-width="1.5"
+      />
+          
+    <text
+      x="30"
+      y="95"
+      font-size="32"
+      class="bold">
+      Hotel_Registration_System
+    </text>
+    <text
+      x="30"
+      y="145"
+      font-size="22"
+      class="mono">
+      A desktop application for hotel
+    </text>
+    <text
+      x="30"
+      y="178"
+      font-size="22"
+      class="mono">
+      guest registration and management
+    </text>
+    <rect
+      x="30" y="204"
+      width="530" height="2"
+      rx="3"
+      fill="#242c35"
+      class=""
+    />
+    <text
+      x="30"
+      y="245"
+      font-size="20"
+      class="mono">
+      ★ 0   FORKS 0   /   Python
+    </text>
+        </g>
+      </g>
+
+      <path
+        d="M1 1 H564 L589 26 V271 H26 L1 246 Z"
+        fill="none"
+        stroke="#bdc9d8"
+        stroke-width="2"
+        class="edge"
+      />
+    </svg>

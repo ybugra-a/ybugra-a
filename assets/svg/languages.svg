@@ -1,0 +1,348 @@
+<svg
+      xmlns="http://www.w3.org/2000/svg"
+      xmlns:xlink="http://www.w3.org/1999/xlink"
+      width="1200"
+      height="385"
+      viewBox="0 0 1200 385">
+
+      <title>05 / REPOSITORY LANGUAGES</title>
+
+      <style>
+  text {
+    font-family: Arial, sans-serif;
+    fill: #edf1f6;
+  }
+
+  .bold {
+    font-weight: 700;
+  }
+
+  .mono, .drop {
+    font-family: monospace;
+    fill: #bdc9d8;
+  }
+
+  .muted {
+    fill: #8895a5;
+  }
+
+  .edge {
+    stroke-dasharray: 92 580;
+    animation: trace 20s linear infinite;
+  }
+
+  .bar {
+    animation: grow 1.4s ease-out;
+    transform-box: fill-box;
+    transform-origin: left;
+  }
+
+  .panel {
+    animation: reveal 1s ease-out;
+  }
+
+  .glitch {
+    opacity: 0;
+    animation: glitch 11s infinite;
+  }
+
+  .drop {
+    animation: rain 4s linear infinite;
+  }
+
+  .cell {
+    animation: appear 1.8s ease-out;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  @keyframes trace {
+    to {
+      stroke-dashoffset: -1344;
+    }
+  }
+
+  @keyframes grow {
+    from {
+      transform: scaleX(0.02);
+    }
+
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      clip-path: polygon(
+        0 0, 12% 0, 0 100%, 0 100%
+      );
+    }
+
+    to {
+      clip-path: polygon(
+        0 0, 100% 0, 100% 100%, 0 100%
+      );
+    }
+  }
+
+  @keyframes glitch {
+    0%, 93%, 96%, 100% {
+      opacity: 0;
+    }
+
+    94% {
+      opacity: 0.4;
+      transform: translateX(6px);
+    }
+
+    95% {
+      opacity: 0.25;
+      transform: translateX(-4px);
+    }
+  }
+
+  @keyframes rain {
+    from {
+      transform: translate(15px, -58px);
+    }
+
+    to {
+      transform: translate(-15px, 58px);
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0.1;
+      transform: scale(0.5);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+    }
+
+    .drop {
+      opacity: 0;
+    }
+  }
+</style>
+
+      <defs>
+        <clipPath id="outline">
+          <path d="M1 1 H1174 L1199 26 V384 H26 L1 359 Z"/>
+        </clipPath>
+      </defs>
+
+      <path
+        d="M1 1 H1174 L1199 26 V384 H26 L1 359 Z"
+        fill="#10141a"
+        stroke="#596675"
+        stroke-width="2"
+      />
+
+      <g clip-path="url(#outline)">
+        <g class="panel">
+          
+    <text
+      x="30"
+      y="43"
+      font-size="19"
+      class="mono">
+      05 / REPOSITORY LANGUAGES
+    </text>
+          
+      <path
+        d="M1070 34 l10 -15"
+        stroke="#596675"
+        stroke-width="1.5"
+      />
+      <path
+        d="M1081 34 l10 -15"
+        stroke="#596675"
+        stroke-width="1.5"
+      />
+      <path
+        d="M1092 34 l10 -15"
+        stroke="#596675"
+        stroke-width="1.5"
+      />
+      <path
+        d="M1103 34 l10 -15"
+        stroke="#596675"
+        stroke-width="1.5"
+      />
+      <path
+        d="M1114 34 l10 -15"
+        stroke="#596675"
+        stroke-width="1.5"
+      />
+      <path
+        d="M1125 34 l10 -15"
+        stroke="#596675"
+        stroke-width="1.5"
+      />
+      <path
+        d="M1136 34 l10 -15"
+        stroke="#596675"
+        stroke-width="1.5"
+      />
+          
+    <text
+      x="30"
+      y="100"
+      font-size="22"
+      class="mono">
+      Python
+    </text>
+    <rect
+      x="300" y="80"
+      width="720" height="16"
+      rx="3"
+      fill="#242c35"
+      class=""
+    />
+    <rect
+      x="300" y="80"
+      width="398.3016692960473" height="16"
+      rx="3"
+      fill="#bdc9d8"
+      class="bar"
+    />
+    <text
+      x="1050"
+      y="100"
+      font-size="23"
+      class="mono">
+      55.3%
+    </text>
+    <text
+      x="30"
+      y="155"
+      font-size="22"
+      class="mono">
+      PowerShell
+    </text>
+    <rect
+      x="300" y="135"
+      width="720" height="16"
+      rx="3"
+      fill="#242c35"
+      class=""
+    />
+    <rect
+      x="300" y="135"
+      width="259.22424747913874" height="16"
+      rx="3"
+      fill="#bdc9d8"
+      class="bar"
+    />
+    <text
+      x="1050"
+      y="155"
+      font-size="23"
+      class="mono">
+      36.0%
+    </text>
+    <text
+      x="30"
+      y="210"
+      font-size="22"
+      class="mono">
+      Java
+    </text>
+    <rect
+      x="300" y="190"
+      width="720" height="16"
+      rx="3"
+      fill="#242c35"
+      class=""
+    />
+    <rect
+      x="300" y="190"
+      width="30.949527695049554" height="16"
+      rx="3"
+      fill="#bdc9d8"
+      class="bar"
+    />
+    <text
+      x="1050"
+      y="210"
+      font-size="23"
+      class="mono">
+      4.3%
+    </text>
+    <text
+      x="30"
+      y="265"
+      font-size="22"
+      class="mono">
+      Batchfile
+    </text>
+    <rect
+      x="300" y="245"
+      width="720" height="16"
+      rx="3"
+      fill="#242c35"
+      class=""
+    />
+    <rect
+      x="300" y="245"
+      width="27.927090751006183" height="16"
+      rx="3"
+      fill="#bdc9d8"
+      class="bar"
+    />
+    <text
+      x="1050"
+      y="265"
+      font-size="23"
+      class="mono">
+      3.9%
+    </text>
+    <text
+      x="30"
+      y="320"
+      font-size="22"
+      class="mono">
+      Inno Setup
+    </text>
+    <rect
+      x="300" y="300"
+      width="720" height="16"
+      rx="3"
+      fill="#242c35"
+      class=""
+    />
+    <rect
+      x="300" y="300"
+      width="3.597464778758277" height="16"
+      rx="3"
+      fill="#bdc9d8"
+      class="bar"
+    />
+    <text
+      x="1050"
+      y="320"
+      font-size="23"
+      class="mono">
+      0.5%
+    </text>
+        </g>
+      </g>
+
+      <path
+        d="M1 1 H1174 L1199 26 V384 H26 L1 359 Z"
+        fill="none"
+        stroke="#bdc9d8"
+        stroke-width="2"
+        class="edge"
+      />
+    </svg>
