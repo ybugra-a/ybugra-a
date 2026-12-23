@@ -3,16 +3,20 @@ import io
 import math
 import random
 import re
+import xml.etree.ElementTree as ET
 
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageOps
 
-ROOT = Path("assets/svg")
-random.seed(86)
 
-# ==========================================
-# SILVER RAIN V4 — MIDNIGHT INK
-# ==========================================
+# ============================================================
+# SILVER RAIN V4.1
+# MIDNIGHT INK
+# ============================================================
+
+ROOT = Path("assets/svg")
+
+random.seed(86)
 
 COLORS = {
     "#10141a": "#060912",
@@ -29,7 +33,113 @@ COLORS = {
 
 RED = "#A51D38"
 DARK_RED = "#591323"
+
 SILVER = "#A7BBDC"
+WHITE = "#E8EAF0"
+MIDNIGHT = "#020308"
+
+
+# ============================================================
+# SVG UTILITIES
+# ============================================================
+
+def read(name):
+    return (ROOT / f"{name}.svg").read_text(
+        encoding="utf-8"
+    )
+
+
+def write(name, svg):
+    ET.fromstring(svg)
+
+    (ROOT / f"{name}.svg").write_text(
+        svg,
+        encoding="utf-8"
+    )
+
+    print(f"Generated: {name}.svg")
+
+
+def append(svg, content):
+    before, after = svg.rsplit("</svg>", 1)
+
+    return before + content + "</svg>" + after
+
+
+# ============================================================
+# NATIVE SVG PIXEL ART RENDERER
+# ============================================================
+
+def pixel_svg(image, scale=1, x=0, y=0):
+    """
+    Converts raster pixels into optimized SVG paths.
+
+    Adjacent pixels of the same color are merged into
+    horizontal runs to reduce SVG complexity.
+    """
+
+    image = image.convert("RGBA")
+
+    width, height = image.size
+
+    paths = {}
+
+    for py in range(height):
+        px = 0
+
+        while px < width:
+            color = image.getpixel((px, py))
+
+            start = px
+            px += 1
+
+            while (
+                px < width
+                and image.getpixel((px, py)) == color
+            ):
+                px += 1
+
+            r, g, b, alpha = color
+
+            if alpha == 0:
+                continue
+
+            key = (
+                f"#{r:02x}{g:02x}{b:02x}",
+                round(alpha / 255, 3)
+            )
+
+            if key not in paths:
+                paths[key] = []
+
+            paths[key].append(
+                f"M{start} {py}"
+                f"h{px-start}v1H{start}Z"
+            )
+
+    output = [
+        f'<g transform="translate({x} {y}) '
+        f'scale({scale})" '
+        'shape-rendering="crispEdges">'
+    ]
+
+    for (color, opacity), commands in paths.items():
+        path_data = "".join(commands)
+
+        output.append(
+            f'<path fill="{color}" '
+            f'fill-opacity="{opacity}" '
+            f'd="{path_data}"/>'
+        )
+
+    output.append("</g>")
+
+    return "".join(output)
+
+
+# ============================================================
+# ANIMATION ENGINE
+# ============================================================
 
 CSS = """
 <style>
@@ -40,17 +150,28 @@ CSS = """
 }
 
 .avatar-original {
+    opacity: 1;
     animation: originalMode 18s infinite;
 }
 
 @keyframes asciiMode {
-    0%, 72%, 94%, 100% { opacity: 0; }
-    74%, 91% { opacity: 1; }
+    0%, 72%, 94%, 100% {
+        opacity: 0;
+    }
+
+    74%, 91% {
+        opacity: 1;
+    }
 }
 
 @keyframes originalMode {
-    0%, 72%, 94%, 100% { opacity: 1; }
-    74%, 91% { opacity: 0; }
+    0%, 72%, 94%, 100% {
+        opacity: 1;
+    }
+
+    74%, 91% {
+        opacity: 0;
+    }
 }
 
 .flower {
@@ -60,8 +181,13 @@ CSS = """
 }
 
 @keyframes sway {
-    0%, 100% { transform: rotate(-1.5deg); }
-    50% { transform: rotate(2deg); }
+    0%, 100% {
+        transform: rotate(-1.5deg);
+    }
+
+    50% {
+        transform: rotate(2deg);
+    }
 }
 
 .stitch {
@@ -71,7 +197,9 @@ CSS = """
 }
 
 @keyframes sew {
-    to { stroke-dashoffset: 0; }
+    to {
+        stroke-dashoffset: 0;
+    }
 }
 
 .halo {
@@ -81,8 +209,13 @@ CSS = """
 }
 
 @keyframes haloFloat {
-    0%,100% { transform: translateY(0px); }
-    50% { transform: translateY(-5px); }
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
 }
 
 .wave {
@@ -92,53 +225,74 @@ CSS = """
 }
 
 @keyframes waveform {
-    0%,100% { transform: scaleY(.3); }
-    50% { transform: scaleY(1); }
+    0%, 100% {
+        transform: scaleY(.3);
+    }
+
+    50% {
+        transform: scaleY(1);
+    }
+}
+
+.star-pulse {
+    animation: starPulse 5s ease-in-out infinite;
+}
+
+@keyframes starPulse {
+    0%, 100% {
+        opacity: .3;
+    }
+
+    50% {
+        opacity: .85;
+    }
+}
+
+.petal {
+    animation: petalFall 9s linear infinite;
+}
+
+@keyframes petalFall {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+
+    20% {
+        opacity: .8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-35px, 65px);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; }
-    .avatar-ascii { opacity: 0; }
-    .avatar-original { opacity: 1; }
-    .stitch { stroke-dashoffset: 0; }
+    * {
+        animation: none !important;
+    }
+
+    .avatar-ascii {
+        opacity: 0;
+    }
+
+    .avatar-original {
+        opacity: 1;
+    }
+
+    .stitch {
+        stroke-dashoffset: 0;
+    }
 }
 
 </style>
 """
 
 
-def read(name):
-    return (ROOT / f"{name}.svg").read_text(
-        encoding="utf-8"
-    )
-
-
-def write(name, svg):
-    (ROOT / f"{name}.svg").write_text(
-        svg, encoding="utf-8"
-    )
-
-
-def append(svg, content):
-    before, after = svg.rsplit("</svg>", 1)
-    return before + content + "</svg>" + after
-
-
-def png_data(image):
-    buffer = io.BytesIO()
-    image.save(buffer, format="PNG", optimize=True)
-
-    return (
-        "data:image/png;base64,"
-        + base64.b64encode(
-            buffer.getvalue()
-        ).decode()
-    )
-
-
-# ==========================================
-# THEME
-# ==========================================
+# ============================================================
+# APPLY MIDNIGHT INK THEME
+# ============================================================
 
 for file in ROOT.glob("*.svg"):
     svg = file.read_text(encoding="utf-8")
@@ -151,9 +305,9 @@ for file in ROOT.glob("*.svg"):
     file.write_text(svg, encoding="utf-8")
 
 
-# ==========================================
-# ASCII AVATAR
-# ==========================================
+# ============================================================
+# ASCII AVATAR GENERATOR
+# ============================================================
 
 def ascii_avatar(avatar):
     avatar = ImageOps.fit(
@@ -167,8 +321,9 @@ def ascii_avatar(avatar):
 
     output = [
         '<g class="avatar-ascii">',
-        '<rect x="0" y="0" width="300" '
-        'height="300" fill="#020308"/>'
+        '<rect x="0" y="0" '
+        'width="300" height="300" '
+        'fill="#020308"/>'
     ]
 
     for y in range(30):
@@ -176,7 +331,11 @@ def ascii_avatar(avatar):
 
         for x in range(48):
             value = avatar.getpixel((x, y))
-            index = int(value / 255 * 9)
+
+            index = int(
+                value / 255 * (len(characters)-1)
+            )
+
             row += characters[index]
 
         output.append(
@@ -194,20 +353,25 @@ def ascii_avatar(avatar):
     return "".join(output)
 
 
-# ==========================================
-# PIXEL ART HIGANBANA
-# ==========================================
+# ============================================================
+# RED SPIDER LILY
+# HIGANBANA
+# ============================================================
 
 def spider_lily():
-    im = Image.new(
-        "RGBA", (100, 82),
+    rng = random.Random(13)
+
+    image = Image.new(
+        "RGBA",
+        (100, 82),
         (0, 0, 0, 0)
     )
 
-    draw = ImageDraw.Draw(im)
+    draw = ImageDraw.Draw(image)
 
     palette = [
-        "#501127",
+        "#440C1C",
+        "#591323",
         "#78162D",
         "#A51D38",
         "#CB2B44",
@@ -218,36 +382,59 @@ def spider_lily():
     # Stem
 
     draw.line(
-        [(51, 80), (49, 62), (50, 43)],
-        fill="#344A45",
+        [(51, 81), (49, 62), (50, 43)],
+        fill="#263C36",
+        width=3
+    )
+
+    draw.line(
+        [(49, 81), (48, 57), (49, 44)],
+        fill="#537060",
+        width=1
+    )
+
+    # Base branches
+
+    draw.line(
+        [(50, 51), (38, 37)],
+        fill="#354D43",
         width=2
     )
 
     draw.line(
-        [(49, 70), (48, 57), (49, 44)],
-        fill="#537060"
+        [(50, 51), (63, 35)],
+        fill="#354D43",
+        width=2
     )
 
-    # Petals
+    # Curved petals
 
-    for i in range(15):
-        angle = i * math.tau / 15
+    for i in range(18):
+        angle = i * math.tau / 18
+
         points = []
 
-        for j in range(24):
-            t = j / 23
-            radius = 4 + 29 * t
+        for j in range(28):
+            t = j / 27
 
-            a = angle + 1.45 * math.sin(t * 2.3)
+            radius = 4 + 28 * t
 
-            x = 50 + math.cos(a) * radius
-            y = (
-                36
-                + math.sin(a) * radius * 0.67
-                - 9 * t
+            a = (
+                angle
+                + 1.35 * math.sin(t * 2.4)
             )
 
-            points.append((round(x), round(y)))
+            x = 50 + math.cos(a) * radius
+
+            y = (
+                38
+                + math.sin(a) * radius * 0.67
+                - 10 * t
+            )
+
+            points.append(
+                (round(x), round(y))
+            )
 
         draw.line(
             points,
@@ -257,52 +444,68 @@ def spider_lily():
 
         draw.line(
             points[5:],
-            fill=palette[3 + i % 2],
+            fill=palette[3 + i % 3],
             width=1
         )
 
-    # Fine filaments
+    # Thin filaments
 
-    for i in range(30):
-        angle = i * math.tau / 30
+    for i in range(34):
+        angle = i * math.tau / 34
 
-        radius = random.randint(31, 45)
+        radius = rng.randint(31, 45)
 
         points = []
 
-        for j in range(21):
-            t = j / 20
+        for j in range(23):
+            t = j / 22
 
             a = angle + 0.45 * t
 
-            x = 50 + math.cos(a) * radius * t
-
-            y = (
-                36
-                + math.sin(a) * radius * t * 0.58
-                - 8 * t
+            x = (
+                50
+                + math.cos(a) * radius * t
             )
 
-            points.append((round(x), round(y)))
+            y = (
+                38
+                + math.sin(a) * radius * t * 0.58
+                - 9 * t
+            )
+
+            points.append(
+                (round(x), round(y))
+            )
 
         draw.line(
             points,
-            fill=palette[2 + i % 3]
+            fill=palette[2 + i % 4],
+            width=1
         )
 
-        draw.point(points[-1], fill=palette[5])
+        draw.point(
+            points[-1],
+            fill=palette[6]
+        )
 
-    # Center
+    # Flower center
 
     draw.ellipse(
-        (46, 32, 54, 40),
+        (46, 34, 54, 42),
         fill="#8B1730"
     )
 
-    draw.point((50, 35), fill="#FF7880")
+    draw.point(
+        (50, 37),
+        fill="#FF7880"
+    )
 
-    return png_data(im)
+    return pixel_svg(image, scale=2)
 
+
+# ============================================================
+# HERO
+# ============================================================
 
 hero = read("hero")
 
@@ -314,7 +517,9 @@ avatar_match = re.search(
 )
 
 if not avatar_match:
-    raise ValueError("Avatar missing from hero.svg")
+    raise ValueError(
+        "Avatar missing from hero.svg"
+    )
 
 avatar_uri = avatar_match.group(1)
 
@@ -322,7 +527,9 @@ avatar_bytes = base64.b64decode(
     avatar_uri.split(",", 1)[1]
 )
 
-avatar_image = Image.open(io.BytesIO(avatar_bytes))
+avatar_image = Image.open(
+    io.BytesIO(avatar_bytes)
+)
 
 ascii_layer = ascii_avatar(avatar_image)
 
@@ -335,18 +542,24 @@ hero = hero.replace(
     1
 )
 
-# Replace V3 ASCII rain with Higanbana
-
 flower = f"""
-<g class="flower">
-    <image
-        x="945"
-        y="4"
-        width="213"
-        height="175"
-        style="image-rendering:pixelated"
-        xlink:href="{spider_lily()}"
-    />
+<g transform="translate(950 7)">
+    <g class="flower">
+        {spider_lily()}
+    </g>
+</g>
+
+<g class="petal">
+    <rect x="1022" y="92"
+          width="4" height="3"
+          fill="#A51D38"/>
+</g>
+
+<g class="petal"
+   style="animation-delay:-4s">
+    <rect x="1090" y="72"
+          width="3" height="5"
+          fill="#CB2B44"/>
 </g>
 
 <text
@@ -372,14 +585,16 @@ hero, replaced = re.subn(
 )
 
 if not replaced:
-    raise ValueError("V3 hero structure has changed")
+    raise ValueError(
+        "V3 hero structure has changed"
+    )
 
 write("hero", hero)
 
 
-# ==========================================
-# XIII STITCHES
-# ==========================================
+# ============================================================
+# XIII — STITCHES
+# ============================================================
 
 profile = read("profile")
 
@@ -404,22 +619,35 @@ for i in range(13):
         f'style="animation-delay:{i*0.1}s"/>'
     )
 
+    stitches.append(
+        f'<circle cx="{x-5}" cy="{y+9}" '
+        f'r="1.8" fill="{DARK_RED}"/>'
+    )
+
+    stitches.append(
+        f'<circle cx="{x+7}" cy="{y-10}" '
+        f'r="1.8" fill="{DARK_RED}"/>'
+    )
+
 stitches.append("</g>")
 
-profile = append(profile, "".join(stitches))
+profile = append(
+    profile,
+    "".join(stitches)
+)
 
 write("profile", profile)
 
 
-# ==========================================
-# THE FOOL
-# ==========================================
+# ============================================================
+# THE FOOL — TAROT
+# ============================================================
 
 education = read("education")
 
 tarot = """
 <g transform="translate(1070 58)"
-   opacity=".7">
+   opacity=".8">
 
     <rect
         x="0" y="0"
@@ -437,12 +665,16 @@ tarot = """
         fill="none"
     />
 
-    <text x="34" y="23"
-          style="font-size:15px;
-                 font-family:serif;
-                 fill:#A7BBDC">0</text>
+    <text
+        x="34" y="23"
+        style="font-size:15px;
+               font-family:serif;
+               fill:#A7BBDC">
+        0
+    </text>
 
     <path
+        class="star-pulse"
         d="M39 29 L44 48 L62 54
            L44 59 L39 79 L34 59
            L16 54 L34 48 Z"
@@ -464,20 +696,33 @@ tarot = """
         fill="#A7BBDC"
     />
 
+    <path
+        d="M12 12h6 M12 12v6
+           M66 12h-6 M66 12v6
+           M12 92h6 M12 92v-6
+           M66 92h-6 M66 92v-6"
+        stroke="#A7BBDC"
+        stroke-width="1"
+        fill="none"
+    />
+
 </g>
 """
 
-write("education", append(education, tarot))
+write(
+    "education",
+    append(education, tarot)
+)
 
 
-# ==========================================
-# BROKEN HALO / IV
-# ==========================================
+# ============================================================
+# BROKEN HALO — IV
+# ============================================================
 
 activity = read("activity")
 
 halo = """
-<g class="halo" opacity=".45">
+<g class="halo" opacity=".55">
 
     <ellipse
         cx="1085"
@@ -491,20 +736,27 @@ halo = """
         transform="rotate(-14 1085 55)"
     />
 
-    <text x="1077" y="84"
-          style="font-family:serif;
-                 font-size:19px;
-                 fill:#A7BBDC">IV</text>
+    <text
+        x="1077"
+        y="84"
+        style="font-family:serif;
+               font-size:19px;
+               fill:#A7BBDC">
+        IV
+    </text>
 
 </g>
 """
 
-write("activity", append(activity, halo))
+write(
+    "activity",
+    append(activity, halo)
+)
 
 
-# ==========================================
-# TK / WAVEFORM
-# ==========================================
+# ============================================================
+# TK — WAVEFORM
+# ============================================================
 
 languages = read("languages")
 
@@ -512,6 +764,7 @@ wave = []
 
 for i in range(35):
     height = random.randint(5, 29)
+
     x = 777 + i * 7
 
     wave.append(
@@ -529,17 +782,28 @@ write(
 )
 
 
-# ==========================================
-# PIXEL CITY
-# ==========================================
+# ============================================================
+# MIDNIGHT CITY
+# NATIVE SVG PIXEL ART
+# ============================================================
 
 def city():
-    W, H = 600, 200
+    rng = random.Random(8613)
 
-    im = Image.new("RGB", (W, H))
+    W = 600
+    H = 200
+
+    im = Image.new(
+        "RGB",
+        (W, H),
+        "#030612"
+    )
+
     d = ImageDraw.Draw(im)
 
-    # Midnight sky
+    # --------------------------------------------------------
+    # SKY
+    # --------------------------------------------------------
 
     for y in range(H):
         t = min(y / 160, 1)
@@ -550,9 +814,46 @@ def city():
             int(18 + 42*t)
         )
 
-        d.line((0, y, W, y), fill=color)
+        d.line(
+            (0, y, W-1, y),
+            fill=color
+        )
 
-    # Crescent moon
+    # --------------------------------------------------------
+    # STARS
+    # --------------------------------------------------------
+
+    for _ in range(65):
+        x = rng.randint(0, W-1)
+        y = rng.randint(0, 85)
+
+        d.point(
+            (x, y),
+            fill=rng.choice([
+                "#243658",
+                "#30456A",
+                "#425982"
+            ])
+        )
+
+    # --------------------------------------------------------
+    # CRESCENT MOON
+    # --------------------------------------------------------
+
+    for radius, color in [
+        (25, "#101D39"),
+        (22, "#162748"),
+        (19, "#21365C")
+    ]:
+        d.ellipse(
+            (
+                423-radius,
+                31-radius,
+                423+radius,
+                31+radius
+            ),
+            fill=color
+        )
 
     d.ellipse(
         (407, 15, 439, 47),
@@ -561,27 +862,31 @@ def city():
 
     d.ellipse(
         (414, 10, 445, 42),
-        fill="#080F24"
+        fill="#12213F"
     )
 
-    # Clouds
+    # --------------------------------------------------------
+    # DISTANT CLOUDS
+    # --------------------------------------------------------
 
-    for _ in range(65):
-        x = random.randint(-50, W)
-        y = random.randint(8, 78)
+    for _ in range(42):
+        x = rng.randint(-50, W)
+        y = rng.randint(12, 78)
 
-        length = random.randint(18, 110)
+        length = rng.randint(18, 110)
 
         d.rectangle(
-            (x, y, x+length, y+2),
-            fill=random.choice([
+            (x, y, x+length, y+1),
+            fill=rng.choice([
                 "#0B152D",
                 "#0D1933",
                 "#101D37"
             ])
         )
 
-    # Building layers
+    # --------------------------------------------------------
+    # BUILDINGS
+    # --------------------------------------------------------
 
     layers = [
         (70, 123, 9, 25, "#142340"),
@@ -593,8 +898,9 @@ def city():
         x = -8
 
         while x < W:
-            width = random.randint(min_w, max_w)
-            top = random.randint(low, high)
+            width = rng.randint(min_w, max_w)
+
+            top = rng.randint(low, high)
 
             d.rectangle(
                 (x, top, x+width, H),
@@ -606,18 +912,38 @@ def city():
                 fill="#293C60"
             )
 
-            if random.random() < 0.65:
+            d.line(
+                (x, top, x, H),
+                fill="#1A2945"
+            )
+
+            if rng.random() < 0.65:
                 d.rectangle(
                     (x+3, top-5, x+9, top),
                     fill=color
                 )
 
+            if rng.random() < 0.35:
+                d.line(
+                    (x+5, top-13, x+5, top),
+                    fill="#0B1223"
+                )
+
+                d.point(
+                    (x+5, top-13),
+                    fill="#8B2035"
+                )
+
             for wy in range(top+5, H, 8):
-                for wx in range(x+3, x+width-3, 6):
-                    if random.random() < 0.24:
+                for wx in range(
+                    x+3,
+                    x+width-3,
+                    6
+                ):
+                    if rng.random() < 0.24:
                         d.rectangle(
                             (wx, wy, wx+2, wy+3),
-                            fill=random.choice([
+                            fill=rng.choice([
                                 "#344D72",
                                 "#536E96",
                                 "#7390B6",
@@ -626,18 +952,46 @@ def city():
                             ])
                         )
 
-            x += width + random.randint(1, 4)
+            x += width + rng.randint(1, 4)
 
-    # Foreground rooftops
+    # --------------------------------------------------------
+    # FOREGROUND ROOFTOPS
+    # --------------------------------------------------------
+
+    roof = [
+        (0, 155),
+        (90, 148),
+        (175, 162),
+        (250, 154),
+        (360, 180),
+        (600, 160)
+    ]
 
     d.polygon(
-        [(0, 155), (90, 148), (175, 162),
-         (250, 154), (360, 180),
-         (600, 160), (600, 200), (0, 200)],
+        roof + [(600, 200), (0, 200)],
         fill="#030611"
     )
 
-    # Power poles
+    d.line(
+        roof,
+        fill="#26395E",
+        width=2
+    )
+
+    # Roof reflections
+
+    for _ in range(80):
+        x = rng.randint(0, 590)
+        y = rng.randint(180, 199)
+
+        d.line(
+            (x, y, x+rng.randint(2, 10), y),
+            fill="#0F1B31"
+        )
+
+    # --------------------------------------------------------
+    # POWER POLES
+    # --------------------------------------------------------
 
     for px, py in [
         (56, 53),
@@ -651,17 +1005,42 @@ def city():
 
         for offset in [8, 19, 27]:
             d.rectangle(
-                (px-18, py+offset,
-                 px+20, py+offset+2),
+                (
+                    px-18,
+                    py+offset,
+                    px+20,
+                    py+offset+2
+                ),
                 fill="#02040B"
             )
+
+            for insulator in [-14, -5, 8, 17]:
+                d.rectangle(
+                    (
+                        px+insulator,
+                        py+offset-3,
+                        px+insulator+1,
+                        py+offset
+                    ),
+                    fill="#0A1220"
+                )
 
         d.line(
             (px, py, px, H),
             fill="#213451"
         )
 
-    # Hanging electricity wires
+        # Transformer
+
+        d.rectangle(
+            (px+5, py+32, px+13, py+48),
+            fill="#080E1D",
+            outline="#263956"
+        )
+
+    # --------------------------------------------------------
+    # ELECTRICITY WIRES
+    # --------------------------------------------------------
 
     for offset in [0, 5, 13]:
         for x1, y1, x2, y2 in [
@@ -676,16 +1055,29 @@ def city():
                 t = (x-x1)/(x2-x1)
 
                 y = (
-                    y1 + (y2-y1)*t
+                    y1
+                    + (y2-y1)*t
                     + math.sin(math.pi*t)*17
                     + offset
                 )
 
-                points.append((x, round(y)))
+                points.append(
+                    (x, round(y))
+                )
 
-            d.line(points, fill="#02040B")
+            d.line(
+                points,
+                fill="#02040B"
+            )
 
-    # Red sign
+    # --------------------------------------------------------
+    # RED NEON SIGN
+    # --------------------------------------------------------
+
+    d.rectangle(
+        (142, 119, 152, 149),
+        fill="#310F22"
+    )
 
     d.rectangle(
         (143, 120, 151, 148),
@@ -698,7 +1090,9 @@ def city():
             fill="#BA2940"
         )
 
-    # Rooftop machinery
+    # --------------------------------------------------------
+    # ROOFTOP MACHINERY
+    # --------------------------------------------------------
 
     for x in [7, 24, 82, 289]:
         d.rectangle(
@@ -712,7 +1106,14 @@ def city():
             outline="#304567"
         )
 
-    # Raven silhouette
+        d.line(
+            (x+6, 157, x+6, 162),
+            fill="#304567"
+        )
+
+    # --------------------------------------------------------
+    # RAVEN
+    # --------------------------------------------------------
 
     d.ellipse(
         (84, 68, 91, 73),
@@ -729,17 +1130,29 @@ def city():
         fill="#020308"
     )
 
+    d.polygon(
+        [(85, 70), (79, 72), (84, 73)],
+        fill="#020308"
+    )
+
     d.line(
         (87, 72, 85, 75),
         fill="#020308"
     )
 
-    return png_data(im)
+    d.point(
+        (91, 67),
+        fill="#A51D38"
+    )
+
+    # Convert directly into SVG geometry
+
+    return pixel_svg(im, scale=2)
 
 
-# ==========================================
-# ANIMATED PIXEL RAIN
-# ==========================================
+# ============================================================
+# ANIMATED RAIN
+# ============================================================
 
 rain_layers = []
 
@@ -751,7 +1164,9 @@ for layer, count, duration, opacity in [
     for i in range(count):
         x = random.randint(0, 1250)
         y = random.randint(-120, 400)
+
         length = 4 + layer*4
+
         delay = random.random()*duration
 
         rain_layers.append(
@@ -762,14 +1177,43 @@ for layer, count, duration, opacity in [
             f'opacity="{opacity}" '
             'class="city-rain" '
             f'style="animation-duration:{duration}s;'
-            f'animation-delay:-{delay}s"/>'
+            f'animation-delay:-{delay:.3f}s"/>'
         )
 
+
+# ============================================================
+# WATER DROPS
+# ============================================================
+
+water_drops = []
+
+for x, y in [
+    (113, 145),
+    (478, 208),
+    (1024, 116),
+    (1054, 70)
+]:
+    delay = random.uniform(0, 5)
+
+    water_drops.append(
+        f'<rect x="{x}" y="{y}" '
+        'width="2" height="5" '
+        'fill="#A7BBDC" '
+        'class="waterdrop" '
+        f'style="animation-delay:-{delay:.2f}s"/>'
+    )
+
+
+# ============================================================
+# FOOTER
+# ============================================================
+
 footer = f"""
-<svg xmlns="http://www.w3.org/2000/svg"
-     xmlns:xlink="http://www.w3.org/1999/xlink"
-     width="1200" height="400"
-     viewBox="0 0 1200 400">
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="1200"
+    height="400"
+    viewBox="0 0 1200 400">
 
 <title>It's only the rain, devils never cry.</title>
 
@@ -780,8 +1224,13 @@ footer = f"""
 }}
 
 @keyframes rainfall {{
-    from {{ transform: translate(0,0); }}
-    to {{ transform: translate(-28px,120px); }}
+    from {{
+        transform: translate(0, 0);
+    }}
+
+    to {{
+        transform: translate(-28px, 120px);
+    }}
 }}
 
 .sign {{
@@ -789,40 +1238,135 @@ footer = f"""
 }}
 
 @keyframes flicker {{
-    0%, 81%, 85%, 100% {{ opacity: .45; }}
-    82%, 84% {{ opacity: .08; }}
+    0%, 81%, 85%, 100% {{
+        opacity: .45;
+    }}
+
+    82%, 84% {{
+        opacity: .08;
+    }}
+
+    83% {{
+        opacity: .8;
+    }}
+}}
+
+.waterdrop {{
+    animation: drip 5s ease-in infinite;
+}}
+
+@keyframes drip {{
+    0%, 65% {{
+        opacity: 0;
+        transform: translateY(0);
+    }}
+
+    70% {{
+        opacity: .75;
+        transform: translateY(0);
+    }}
+
+    100% {{
+        opacity: 0;
+        transform: translateY(90px);
+    }}
+}}
+
+.window {{
+    animation: windowLight 21s infinite;
+}}
+
+@keyframes windowLight {{
+    0%, 55%, 100% {{
+        opacity: .15;
+    }}
+
+    57%, 93% {{
+        opacity: .8;
+    }}
 }}
 
 @media (prefers-reduced-motion: reduce) {{
-    * {{ animation: none !important; }}
+    * {{
+        animation: none !important;
+    }}
 }}
 
 </style>
 
-<image
-    width="1200"
-    height="400"
-    xlink:href="{city()}"
-    style="image-rendering:pixelated"
-/>
+<!-- Midnight background -->
 
 <rect
-    x="286" y="240"
-    width="16" height="56"
+    width="1200"
+    height="400"
+    fill="#030612"
+/>
+
+<!-- Native SVG city -->
+
+{city()}
+
+<!-- Neon sign -->
+
+<rect
+    x="286"
+    y="240"
+    width="16"
+    height="56"
     fill="#A51D38"
     opacity=".4"
     class="sign"
 />
 
+<!-- Animated windows -->
+
+<g shape-rendering="crispEdges">
+
+    <rect
+        x="385" y="255"
+        width="5" height="7"
+        fill="#A7BBDC"
+        class="window"
+    />
+
+    <rect
+        x="730" y="270"
+        width="5" height="7"
+        fill="#819AC4"
+        class="window"
+        style="animation-delay:-8s"
+    />
+
+    <rect
+        x="910" y="253"
+        width="5" height="7"
+        fill="#C3B498"
+        class="window"
+        style="animation-delay:-14s"
+    />
+
+</g>
+
+<!-- Rain layers -->
+
 {''.join(rain_layers)}
+
+<!-- Electricity wire drops -->
+
+{''.join(water_drops)}
+
+<!-- Border -->
 
 <rect
     x="1" y="1"
-    width="1198" height="398"
+    width="1198"
+    height="398"
     stroke="#293652"
     fill="none"
     stroke-width="2"
 />
+
+<!-- Devils Never Cry -->
 
 <g
     text-anchor="end"
@@ -843,4 +1387,48 @@ footer = f"""
 
 write("footer", footer.strip())
 
-print("Silver Rain V4 — Midnight Ink generated.")
+
+# ============================================================
+# FINAL VALIDATION
+# ============================================================
+
+required = [
+    "hero",
+    "profile",
+    "education",
+    "technical",
+    "languages",
+    "activity",
+    "footer"
+]
+
+for name in required:
+    file = ROOT / f"{name}.svg"
+
+    if not file.exists():
+        raise FileNotFoundError(file)
+
+    ET.parse(file)
+
+    print(
+        f"Valid: {file.name} "
+        f"({file.stat().st_size / 1024:.1f} KB)"
+    )
+
+footer_content = read("footer")
+
+if "data:image" in footer_content:
+    raise ValueError(
+        "Embedded raster image detected in footer"
+    )
+
+if "city-rain" not in footer_content:
+    raise ValueError(
+        "Rain animation missing"
+    )
+
+print("=" * 55)
+print("SILVER RAIN V4.1")
+print("MIDNIGHT INK")
+print("Native SVG city generated successfully.")
+print("=" * 55)
