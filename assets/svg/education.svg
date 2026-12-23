@@ -2,8 +2,8 @@
       xmlns="http://www.w3.org/2000/svg"
       xmlns:xlink="http://www.w3.org/1999/xlink"
       width="1200"
-      height="188"
-      viewBox="0 0 1200 188">
+      height="226"
+      viewBox="0 0 1200 226">
 
       <title>02 / EDUCATION</title>
 
@@ -620,4 +620,181 @@
 
         </g>
     </g>
-    </svg>
+    
+<style>
+
+.v43-breathe {
+    animation: v43Breathe 5s ease-in-out infinite;
+}
+
+@keyframes v43Breathe {
+    0%,100% { opacity: .15; }
+    50% { opacity: .85; }
+}
+
+.v43-dust {
+    opacity: 0;
+    animation: v43Dust 9s ease-in-out infinite;
+}
+
+@keyframes v43Dust {
+    0% {
+        opacity: 0;
+        transform: translate(0,0);
+    }
+
+    30% {
+        opacity: .65;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-14px,-32px);
+    }
+}
+
+.v43-shine {
+    opacity: 0;
+    animation: v43Shine 9s ease-in-out infinite;
+}
+
+@keyframes v43Shine {
+    0%,65% {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+
+    70% {
+        opacity: .85;
+    }
+
+    83% {
+        opacity: .1;
+        transform: translateX(180px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(180px);
+    }
+}
+
+.v43-led {
+    animation: v43Led 2.8s steps(1) infinite;
+}
+
+@keyframes v43Led {
+    0%,12%,28%,55%,100% {
+        opacity: .22;
+    }
+
+    8%,18%,42%,76% {
+        opacity: 1;
+    }
+}
+
+.v43-star {
+    animation: v43Star 6s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+@keyframes v43Star {
+    0%,100% {
+        opacity: .15;
+        transform: scale(.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+}
+
+.v43-orbit {
+    animation: v43Orbit 20s linear infinite;
+}
+
+@keyframes v43Orbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.v43-fog {
+    animation: v43Fog 48s ease-in-out infinite;
+}
+
+@keyframes v43Fog {
+    0%,100% {
+        opacity: .06;
+        transform: translateX(-65px);
+    }
+
+    50% {
+        opacity: .18;
+        transform: translateX(70px);
+    }
+}
+
+.v43-neon {
+    animation: v43Neon 12s steps(1) infinite;
+}
+
+@keyframes v43Neon {
+    0%, 75%, 84%, 100% {
+        opacity: .85;
+    }
+
+    77%, 81% {
+        opacity: .15;
+    }
+
+    79% {
+        opacity: 1;
+    }
+}
+
+.v43-segment {
+    animation: v43Segment 7s ease-in-out infinite;
+}
+
+@keyframes v43Segment {
+    0%,100% { opacity: .1; }
+    50% { opacity: .65; }
+}
+
+.v43-splash {
+    opacity: 0;
+    animation: v43Splash 3s ease-out infinite;
+}
+
+@keyframes v43Splash {
+    0%,70% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+
+    75% {
+        opacity: .6;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+    }
+
+    .v43-dust, .v43-shine,
+    .v43-splash, .v43-packet {
+        display: none;
+    }
+}
+
+</style>
+<g transform="translate(1129 112)"><g class="v43-orbit"><g transform="translate(57.0 0.0)"><path d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#FFE4A1" class="v43-star" style="animation-delay:-0.0s"/></g><g transform="translate(35.54 44.56)"><path d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#FFE4A1" class="v43-star" style="animation-delay:-0.7s"/></g><g transform="translate(-12.68 55.57)"><path d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#FFE4A1" class="v43-star" style="animation-delay:-1.4s"/></g><g transform="translate(-51.36 24.73)"><path d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#FFE4A1" class="v43-star" style="animation-delay:-2.0999999999999996s"/></g><g transform="translate(-51.36 -24.73)"><path d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#FFE4A1" class="v43-star" style="animation-delay:-2.8s"/></g><g transform="translate(-12.68 -55.57)"><path d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#FFE4A1" class="v43-star" style="animation-delay:-3.5s"/></g><g transform="translate(35.54 -44.56)"><path d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z" fill="#FFE4A1" class="v43-star" style="animation-delay:-4.199999999999999s"/></g></g></g><path d="M40 207H551.0M649.0 207H1160" stroke="#293652" stroke-width="1" opacity=".65"/><path d="M570.0 203l1 3l3 1l-3 1l-1 3l-1 -3l-3 -1l3 -1Z" fill="#A7BBDC" class="v43-star" style="animation-delay:-0s"/><path d="M585.0 203l1 3l3 1l-3 1l-1 3l-1 -3l-3 -1l3 -1Z" fill="#A7BBDC" class="v43-star" style="animation-delay:-1s"/><path d="M600.0 203l1 3l3 1l-3 1l-1 3l-1 -3l-3 -1l3 -1Z" fill="#A7BBDC" class="v43-star" style="animation-delay:-2s"/><path d="M615.0 203l1 3l3 1l-3 1l-1 3l-1 -3l-3 -1l3 -1Z" fill="#A7BBDC" class="v43-star" style="animation-delay:-3s"/><path d="M630.0 203l1 3l3 1l-3 1l-1 3l-1 -3l-3 -1l3 -1Z" fill="#A7BBDC" class="v43-star" style="animation-delay:-4s"/></svg>
