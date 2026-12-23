@@ -1,0 +1,396 @@
+name: Silver Rain
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+  push:
+    paths:
+      - "assets/manga.png"
+      - ".github/workflows/profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: silver-rain
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install pillow requests
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-dejavu-core
+
+      - name: Generate profile assets
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+        run: |
+          python <<'PY'
+          import os
+          import io
+          import requests
+          from pathlib import Path
+          from collections import Counter
+          from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+          username = os.environ["USERNAME"]
+          token = os.environ["GITHUB_TOKEN"]
+
+          assets = Path("assets")
+          assets.mkdir(exist_ok=True)
+
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Accept": "application/vnd.github+json"
+          }
+
+          def get(url):
+              response = requests.get(
+                  url, headers=headers, timeout=30
+              )
+              response.raise_for_status()
+              return response.json()
+
+          def font(size, bold=False, mono=False):
+              family = "DejaVuSansMono" if mono else "DejaVuSans"
+              suffix = "-Bold" if bold else ""
+              return ImageFont.truetype(
+                  f"/usr/share/fonts/truetype/dejavu/{family}{suffix}.ttf",
+                  size
+              )
+
+          user = get(
+              f"https://api.github.com/users/{username}"
+          )
+
+          repos = []
+          page = 1
+
+          while True:
+              batch = get(
+                  f"https://api.github.com/users/{username}/repos"
+                  f"?per_page=100&page={page}&type=owner"
+              )
+              repos.extend(batch)
+              if len(batch) < 100:
+                  break
+              page += 1
+
+          languages = Counter()
+
+          for repo in repos:
+              if repo["fork"] or repo["name"] == username:
+                  continue
+              languages.update(get(repo["languages_url"]))
+
+          query = """
+          query($login: String!) {
+            user(login: $login) {
+              contributionsCollection {
+                contributionCalendar {
+                  totalContributions
+                  weeks {
+                    contributionDays {
+                      contributionCount
+                      weekday
+                      date
+                    }
+                  }
+                }
+              }
+            }
+          }
+          """
+
+          response = requests.post(
+              "https://api.github.com/graphql",
+              headers=headers,
+              json={
+                  "query": query,
+                  "variables": {"login": username}
+              },
+              timeout=30
+          )
+
+          response.raise_for_status()
+          result = response.json()
+
+          if result.get("errors"):
+              raise RuntimeError(result["errors"])
+
+          calendar = result["data"]["user"][
+              "contributionsCollection"
+          ]["contributionCalendar"]
+
+          weeks = calendar["weeks"]
+          days = [
+              day
+              for week in weeks
+              for day in week["contributionDays"]
+          ]
+
+          streak = 0
+          best = 0
+
+          for day in days:
+              if day["contributionCount"]:
+                  streak += 1
+                  best = max(best, streak)
+              else:
+                  streak = 0
+
+          avatar_response = requests.get(
+              user["avatar_url"], timeout=30
+          )
+          avatar_response.raise_for_status()
+
+          avatar = Image.open(
+              io.BytesIO(avatar_response.content)
+          ).convert("RGB")
+
+          avatar = ImageOps.fit(avatar, (470, 470))
+
+          black = "#080808"
+          white = "#F1F1F1"
+          grey = "#AAAAAA"
+
+          # HEADER
+
+          header = Image.new("RGB", (1200, 520), black)
+          draw = ImageDraw.Draw(header)
+
+          draw.rectangle(
+              (13, 13, 1186, 506),
+              outline=white, width=3
+          )
+
+          header.paste(avatar, (25, 25))
+
+          draw.line(
+              (500, 25, 500, 495),
+              fill=white, width=3
+          )
+
+          draw.text(
+              (540, 48),
+              f"@{username}",
+              font=font( sixty := 60, True),
+              fill=white
+          )
+
+          draw.text(
+              (543, 137),
+              "Network Engineering / Systems",
+              font=font(24, mono=True),
+              fill=grey
+          )
+
+          stats = [
+              (calendar["totalContributions"], "CONTRIBUTIONS"),
+              (user["public_repos"], "PUBLIC REPOS"),
+              (best, "BEST STREAK / 12M"),
+              (len(languages), "LANGUAGES")
+          ]
+
+          for index, (value, label) in enumerate(stats):
+              x = 540 + (index % 2) * 315
+              y = 215 + (index // 2) * 130
+
+              draw.rectangle(
+                  (x, y, x + 290, y + 110),
+                  outline=white, width=2
+              )
+
+              draw.text(
+                  (x + 16, y + 6),
+                  str(value),
+                  font=font(46, True),
+                  fill=white
+              )
+
+              draw.text(
+                  (x + 17, y + 72),
+                  label,
+                  font=font(17, mono=True),
+                  fill=grey
+              )
+
+          header.save(assets / "header.png")
+
+          # MANGA PROJECT PANELS
+
+          manga = Image.open(
+              assets / "manga.png"
+          ).convert("RGB")
+
+          width, height = manga.size
+
+          regions = [
+              (0.000, 0.370, 0.500, 0.493),
+              (0.500, 0.370, 1.000, 0.493),
+              (0.000, 0.494, 0.500, 0.630),
+              (0.500, 0.494, 1.000, 0.630)
+          ]
+
+          for index, region in enumerate(regions, 1):
+              x1, y1, x2, y2 = region
+
+              panel = manga.crop((
+                  round(x1 * width),
+                  round(y1 * height),
+                  round(x2 * width),
+                  round(y2 * height)
+              ))
+
+              panel.save(assets / f"project-{index}.png")
+
+          # REPOSITORY LANGUAGES & ACTIVITY
+
+          top = languages.most_common(6)
+          total = sum(languages.values())
+
+          graph_y = 135 + 60 * len(top)
+
+          analytics = Image.new(
+              "RGB", (1200, graph_y + 350), black
+          )
+
+          draw = ImageDraw.Draw(analytics)
+
+          draw.rectangle(
+              (8, 8, 1191, analytics.height - 9),
+              outline=white, width=3
+          )
+
+          draw.text(
+              (40, 30),
+              "Repository languages",
+              font=font(36, True),
+              fill=white
+          )
+
+          shades = [
+              "#FFFFFF", "#CBCBCB", "#A0A0A0",
+              "#818181", "#666666", "#505050"
+          ]
+
+          for i, (language, amount) in enumerate(top):
+              ratio = amount / total
+              y = 105 + i * 60
+
+              draw.text(
+                  (42, y),
+                  language,
+                  font=font(23, mono=True),
+                  fill=white
+              )
+
+              draw.rectangle(
+                  (300, y + 5, 1030, y + 27),
+                  fill="#242424"
+              )
+
+              draw.rectangle(
+                  (300, y + 5, 300 + int(730 * ratio), y + 27),
+                  fill=shades[i]
+              )
+
+              draw.text(
+                  (1060, y),
+                  f"{ratio:.1%}",
+                  font=font(22, mono=True),
+                  fill=white
+              )
+
+          draw.line(
+              (25, graph_y, 1175, graph_y),
+              fill=white, width=2
+          )
+
+          draw.text(
+              (40, graph_y + 26),
+              "Activity",
+              font=font(36, True),
+              fill=white
+          )
+
+          draw.text(
+              (42, graph_y + 85),
+              "LAST 26 WEEKS",
+              font=font(17, mono=True),
+              fill=grey
+          )
+
+          for x, week in enumerate(weeks[-26:]):
+              for day in week["contributionDays"]:
+                  count = day["contributionCount"]
+                  row = day["weekday"]
+                  left = 42 + x * 28
+                  top_y = graph_y + 125 + row * 27
+
+                  color = (
+                      "#202020" if count == 0 else
+                      "#606060" if count <= 2 else
+                      "#989898" if count <= 5 else
+                      "#CBCBCB" if count <= 10 else
+                      "#FFFFFF"
+                  )
+
+                  draw.rectangle(
+                      (left, top_y, left + 22, top_y + 22),
+                      fill=color
+                  )
+
+          metrics = [
+              ("CONTRIBUTIONS / 12M", calendar["totalContributions"]),
+              ("BEST STREAK / 12M", f"{best} DAYS"),
+              ("PUBLIC REPOSITORIES", user["public_repos"])
+          ]
+
+          for i, (label, value) in enumerate(metrics):
+              y = graph_y + 78 + i * 82
+
+              draw.text(
+                  (825, y),
+                  label,
+                  font=font(17, mono=True),
+                  fill=grey
+              )
+
+              draw.text(
+                  (825, y + 23),
+                  str(value),
+                  font=font(32, True),
+                  fill=white
+              )
+
+          analytics.save(assets / "analytics.png")
+          PY
+
+      - name: Publish generated assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add assets/header.png
+          git add assets/analytics.png
+          git add assets/project-*.png
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Silver Rain profile"
+            git push
+          fi
