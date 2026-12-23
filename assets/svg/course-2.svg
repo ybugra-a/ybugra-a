@@ -235,17 +235,28 @@
 }
 
 .avatar-original {
+    opacity: 1;
     animation: originalMode 18s infinite;
 }
 
 @keyframes asciiMode {
-    0%, 72%, 94%, 100% { opacity: 0; }
-    74%, 91% { opacity: 1; }
+    0%, 72%, 94%, 100% {
+        opacity: 0;
+    }
+
+    74%, 91% {
+        opacity: 1;
+    }
 }
 
 @keyframes originalMode {
-    0%, 72%, 94%, 100% { opacity: 1; }
-    74%, 91% { opacity: 0; }
+    0%, 72%, 94%, 100% {
+        opacity: 1;
+    }
+
+    74%, 91% {
+        opacity: 0;
+    }
 }
 
 .flower {
@@ -255,8 +266,13 @@
 }
 
 @keyframes sway {
-    0%, 100% { transform: rotate(-1.5deg); }
-    50% { transform: rotate(2deg); }
+    0%, 100% {
+        transform: rotate(-1.5deg);
+    }
+
+    50% {
+        transform: rotate(2deg);
+    }
 }
 
 .stitch {
@@ -266,7 +282,9 @@
 }
 
 @keyframes sew {
-    to { stroke-dashoffset: 0; }
+    to {
+        stroke-dashoffset: 0;
+    }
 }
 
 .halo {
@@ -276,8 +294,13 @@
 }
 
 @keyframes haloFloat {
-    0%,100% { transform: translateY(0px); }
-    50% { transform: translateY(-5px); }
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
 }
 
 .wave {
@@ -287,15 +310,65 @@
 }
 
 @keyframes waveform {
-    0%,100% { transform: scaleY(.3); }
-    50% { transform: scaleY(1); }
+    0%, 100% {
+        transform: scaleY(.3);
+    }
+
+    50% {
+        transform: scaleY(1);
+    }
+}
+
+.star-pulse {
+    animation: starPulse 5s ease-in-out infinite;
+}
+
+@keyframes starPulse {
+    0%, 100% {
+        opacity: .3;
+    }
+
+    50% {
+        opacity: .85;
+    }
+}
+
+.petal {
+    animation: petalFall 9s linear infinite;
+}
+
+@keyframes petalFall {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+
+    20% {
+        opacity: .8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-35px, 65px);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; }
-    .avatar-ascii { opacity: 0; }
-    .avatar-original { opacity: 1; }
-    .stitch { stroke-dashoffset: 0; }
+    * {
+        animation: none !important;
+    }
+
+    .avatar-ascii {
+        opacity: 0;
+    }
+
+    .avatar-original {
+        opacity: 1;
+    }
+
+    .stitch {
+        stroke-dashoffset: 0;
+    }
 }
 
 </style>

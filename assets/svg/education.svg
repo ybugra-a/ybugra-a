@@ -228,17 +228,28 @@
 }
 
 .avatar-original {
+    opacity: 1;
     animation: originalMode 18s infinite;
 }
 
 @keyframes asciiMode {
-    0%, 72%, 94%, 100% { opacity: 0; }
-    74%, 91% { opacity: 1; }
+    0%, 72%, 94%, 100% {
+        opacity: 0;
+    }
+
+    74%, 91% {
+        opacity: 1;
+    }
 }
 
 @keyframes originalMode {
-    0%, 72%, 94%, 100% { opacity: 1; }
-    74%, 91% { opacity: 0; }
+    0%, 72%, 94%, 100% {
+        opacity: 1;
+    }
+
+    74%, 91% {
+        opacity: 0;
+    }
 }
 
 .flower {
@@ -248,8 +259,13 @@
 }
 
 @keyframes sway {
-    0%, 100% { transform: rotate(-1.5deg); }
-    50% { transform: rotate(2deg); }
+    0%, 100% {
+        transform: rotate(-1.5deg);
+    }
+
+    50% {
+        transform: rotate(2deg);
+    }
 }
 
 .stitch {
@@ -259,7 +275,9 @@
 }
 
 @keyframes sew {
-    to { stroke-dashoffset: 0; }
+    to {
+        stroke-dashoffset: 0;
+    }
 }
 
 .halo {
@@ -269,8 +287,13 @@
 }
 
 @keyframes haloFloat {
-    0%,100% { transform: translateY(0px); }
-    50% { transform: translateY(-5px); }
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
 }
 
 .wave {
@@ -280,21 +303,71 @@
 }
 
 @keyframes waveform {
-    0%,100% { transform: scaleY(.3); }
-    50% { transform: scaleY(1); }
+    0%, 100% {
+        transform: scaleY(.3);
+    }
+
+    50% {
+        transform: scaleY(1);
+    }
+}
+
+.star-pulse {
+    animation: starPulse 5s ease-in-out infinite;
+}
+
+@keyframes starPulse {
+    0%, 100% {
+        opacity: .3;
+    }
+
+    50% {
+        opacity: .85;
+    }
+}
+
+.petal {
+    animation: petalFall 9s linear infinite;
+}
+
+@keyframes petalFall {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+
+    20% {
+        opacity: .8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-35px, 65px);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; }
-    .avatar-ascii { opacity: 0; }
-    .avatar-original { opacity: 1; }
-    .stitch { stroke-dashoffset: 0; }
+    * {
+        animation: none !important;
+    }
+
+    .avatar-ascii {
+        opacity: 0;
+    }
+
+    .avatar-original {
+        opacity: 1;
+    }
+
+    .stitch {
+        stroke-dashoffset: 0;
+    }
 }
 
 </style>
 
 <g transform="translate(1070 58)"
-   opacity=".7">
+   opacity=".8">
 
     <rect
         x="0" y="0"
@@ -312,12 +385,16 @@
         fill="none"
     />
 
-    <text x="34" y="23"
-          style="font-size:15px;
-                 font-family:serif;
-                 fill:#A7BBDC">0</text>
+    <text
+        x="34" y="23"
+        style="font-size:15px;
+               font-family:serif;
+               fill:#A7BBDC">
+        0
+    </text>
 
     <path
+        class="star-pulse"
         d="M39 29 L44 48 L62 54
            L44 59 L39 79 L34 59
            L16 54 L34 48 Z"
@@ -337,6 +414,16 @@
         cx="39" cy="54"
         r="3"
         fill="#A7BBDC"
+    />
+
+    <path
+        d="M12 12h6 M12 12v6
+           M66 12h-6 M66 12v6
+           M12 92h6 M12 92v-6
+           M66 92h-6 M66 92v-6"
+        stroke="#A7BBDC"
+        stroke-width="1"
+        fill="none"
     />
 
 </g>

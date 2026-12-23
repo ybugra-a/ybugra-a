@@ -235,17 +235,28 @@
 }
 
 .avatar-original {
+    opacity: 1;
     animation: originalMode 18s infinite;
 }
 
 @keyframes asciiMode {
-    0%, 72%, 94%, 100% { opacity: 0; }
-    74%, 91% { opacity: 1; }
+    0%, 72%, 94%, 100% {
+        opacity: 0;
+    }
+
+    74%, 91% {
+        opacity: 1;
+    }
 }
 
 @keyframes originalMode {
-    0%, 72%, 94%, 100% { opacity: 1; }
-    74%, 91% { opacity: 0; }
+    0%, 72%, 94%, 100% {
+        opacity: 1;
+    }
+
+    74%, 91% {
+        opacity: 0;
+    }
 }
 
 .flower {
@@ -255,8 +266,13 @@
 }
 
 @keyframes sway {
-    0%, 100% { transform: rotate(-1.5deg); }
-    50% { transform: rotate(2deg); }
+    0%, 100% {
+        transform: rotate(-1.5deg);
+    }
+
+    50% {
+        transform: rotate(2deg);
+    }
 }
 
 .stitch {
@@ -266,7 +282,9 @@
 }
 
 @keyframes sew {
-    to { stroke-dashoffset: 0; }
+    to {
+        stroke-dashoffset: 0;
+    }
 }
 
 .halo {
@@ -276,8 +294,13 @@
 }
 
 @keyframes haloFloat {
-    0%,100% { transform: translateY(0px); }
-    50% { transform: translateY(-5px); }
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
 }
 
 .wave {
@@ -287,16 +310,66 @@
 }
 
 @keyframes waveform {
-    0%,100% { transform: scaleY(.3); }
-    50% { transform: scaleY(1); }
+    0%, 100% {
+        transform: scaleY(.3);
+    }
+
+    50% {
+        transform: scaleY(1);
+    }
+}
+
+.star-pulse {
+    animation: starPulse 5s ease-in-out infinite;
+}
+
+@keyframes starPulse {
+    0%, 100% {
+        opacity: .3;
+    }
+
+    50% {
+        opacity: .85;
+    }
+}
+
+.petal {
+    animation: petalFall 9s linear infinite;
+}
+
+@keyframes petalFall {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+
+    20% {
+        opacity: .8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-35px, 65px);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; }
-    .avatar-ascii { opacity: 0; }
-    .avatar-original { opacity: 1; }
-    .stitch { stroke-dashoffset: 0; }
+    * {
+        animation: none !important;
+    }
+
+    .avatar-ascii {
+        opacity: 0;
+    }
+
+    .avatar-original {
+        opacity: 1;
+    }
+
+    .stitch {
+        stroke-dashoffset: 0;
+    }
 }
 
 </style>
-<g opacity=".9"><path d="M951 83 Q956 77 963 64" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.0s"/><path d="M966 89 Q971 78 978 70" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.1s"/><path d="M981 95 Q986 84 993 76" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.2s"/><path d="M996 101 Q1001 91 1008 82" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.30000000000000004s"/><path d="M1011 107 Q1016 95 1023 88" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.4s"/><path d="M1026 113 Q1031 107 1038 94" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.5s"/><path d="M1041 119 Q1046 113 1053 100" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.6000000000000001s"/><path d="M1056 125 Q1061 114 1068 106" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.7000000000000001s"/><path d="M1071 131 Q1076 122 1083 112" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.8s"/><path d="M1086 137 Q1091 127 1098 118" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.9s"/><path d="M1101 143 Q1106 131 1113 124" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:1.0s"/><path d="M1116 149 Q1121 140 1128 130" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:1.1s"/><path d="M1131 155 Q1136 146 1143 136" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:1.2000000000000002s"/></g></svg>
+<g opacity=".9"><path d="M951 83 Q956 77 963 64" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.0s"/><circle cx="951" cy="83" r="1.8" fill="#591323"/><circle cx="963" cy="64" r="1.8" fill="#591323"/><path d="M966 89 Q971 83 978 70" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.1s"/><circle cx="966" cy="89" r="1.8" fill="#591323"/><circle cx="978" cy="70" r="1.8" fill="#591323"/><path d="M981 95 Q986 83 993 76" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.2s"/><circle cx="981" cy="95" r="1.8" fill="#591323"/><circle cx="993" cy="76" r="1.8" fill="#591323"/><path d="M996 101 Q1001 93 1008 82" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.30000000000000004s"/><circle cx="996" cy="101" r="1.8" fill="#591323"/><circle cx="1008" cy="82" r="1.8" fill="#591323"/><path d="M1011 107 Q1016 101 1023 88" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.4s"/><circle cx="1011" cy="107" r="1.8" fill="#591323"/><circle cx="1023" cy="88" r="1.8" fill="#591323"/><path d="M1026 113 Q1031 103 1038 94" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.5s"/><circle cx="1026" cy="113" r="1.8" fill="#591323"/><circle cx="1038" cy="94" r="1.8" fill="#591323"/><path d="M1041 119 Q1046 112 1053 100" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.6000000000000001s"/><circle cx="1041" cy="119" r="1.8" fill="#591323"/><circle cx="1053" cy="100" r="1.8" fill="#591323"/><path d="M1056 125 Q1061 113 1068 106" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.7000000000000001s"/><circle cx="1056" cy="125" r="1.8" fill="#591323"/><circle cx="1068" cy="106" r="1.8" fill="#591323"/><path d="M1071 131 Q1076 125 1083 112" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.8s"/><circle cx="1071" cy="131" r="1.8" fill="#591323"/><circle cx="1083" cy="112" r="1.8" fill="#591323"/><path d="M1086 137 Q1091 125 1098 118" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:0.9s"/><circle cx="1086" cy="137" r="1.8" fill="#591323"/><circle cx="1098" cy="118" r="1.8" fill="#591323"/><path d="M1101 143 Q1106 136 1113 124" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:1.0s"/><circle cx="1101" cy="143" r="1.8" fill="#591323"/><circle cx="1113" cy="124" r="1.8" fill="#591323"/><path d="M1116 149 Q1121 141 1128 130" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:1.1s"/><circle cx="1116" cy="149" r="1.8" fill="#591323"/><circle cx="1128" cy="130" r="1.8" fill="#591323"/><path d="M1131 155 Q1136 148 1143 136" stroke="#A51D38" stroke-width="3" stroke-linecap="round" fill="none" class="stitch" style="animation-delay:1.2000000000000002s"/><circle cx="1131" cy="155" r="1.8" fill="#591323"/><circle cx="1143" cy="136" r="1.8" fill="#591323"/></g></svg>
