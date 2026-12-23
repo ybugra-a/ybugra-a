@@ -10,7 +10,7 @@
       <style>
   text {
     font-family: Arial, sans-serif;
-    fill: #edf1f6;
+    fill: #E8EAF0;
   }
 
   .bold {
@@ -19,11 +19,11 @@
 
   .mono, .drop {
     font-family: monospace;
-    fill: #bdc9d8;
+    fill: #A7BBDC;
   }
 
   .muted {
-    fill: #8895a5;
+    fill: #8795AD;
   }
 
   .edge {
@@ -143,8 +143,8 @@
 
       <path
         d="M1 1 H1174 L1199 26 V334 H26 L1 309 Z"
-        fill="#10141a"
-        stroke="#596675"
+        fill="#060912"
+        stroke="#293652"
         stroke-width="2"
       />
 
@@ -161,37 +161,37 @@
           
       <path
         d="M1070 34 l10 -15"
-        stroke="#596675"
+        stroke="#293652"
         stroke-width="1.5"
       />
       <path
         d="M1081 34 l10 -15"
-        stroke="#596675"
+        stroke="#293652"
         stroke-width="1.5"
       />
       <path
         d="M1092 34 l10 -15"
-        stroke="#596675"
+        stroke="#293652"
         stroke-width="1.5"
       />
       <path
         d="M1103 34 l10 -15"
-        stroke="#596675"
+        stroke="#293652"
         stroke-width="1.5"
       />
       <path
         d="M1114 34 l10 -15"
-        stroke="#596675"
+        stroke="#293652"
         stroke-width="1.5"
       />
       <path
         d="M1125 34 l10 -15"
-        stroke="#596675"
+        stroke="#293652"
         stroke-width="1.5"
       />
       <path
         d="M1136 34 l10 -15"
-        stroke="#596675"
+        stroke="#293652"
         stroke-width="1.5"
       />
           
@@ -199,1253 +199,1253 @@
       x="30" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="30" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="30" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="30" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="30" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="30" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="30" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="59" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="59" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="59" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="59" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="59" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="59" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="59" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="88" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="88" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="88" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="88" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="88" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="88" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="88" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="117" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="117" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="117" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="117" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="117" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="117" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="117" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="146" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="146" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="146" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="146" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="146" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="146" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="146" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="175" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="175" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="175" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="175" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="175" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="175" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="175" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="204" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="204" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="204" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="204" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="204" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="204" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="204" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="233" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="233" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="233" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="233" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="233" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="233" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="233" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="262" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="262" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="262" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="262" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="262" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="262" y="233"
       width="23" height="23"
       rx="3"
-      fill="#899bad"
+      fill="#5275A3"
       class="cell"
     />
     <rect
       x="262" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="291" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="291" y="113"
       width="23" height="23"
       rx="3"
-      fill="#53606e"
+      fill="#263B61"
       class="cell"
     />
     <rect
       x="291" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="291" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="291" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="291" y="233"
       width="23" height="23"
       rx="3"
-      fill="#53606e"
+      fill="#263B61"
       class="cell"
     />
     <rect
       x="291" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="320" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="320" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="320" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="320" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="320" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="320" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="320" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="349" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="349" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="349" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="349" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="349" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="349" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="349" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="378" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="378" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="378" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="378" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="378" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="378" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="378" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="407" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="407" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="407" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="407" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="407" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="407" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="407" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="436" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="436" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="436" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="436" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="436" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="436" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="436" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="465" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="465" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="465" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="465" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="465" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="465" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="465" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="494" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="494" y="113"
       width="23" height="23"
       rx="3"
-      fill="#899bad"
+      fill="#5275A3"
       class="cell"
     />
     <rect
       x="494" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="494" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="494" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="494" y="233"
       width="23" height="23"
       rx="3"
-      fill="#899bad"
+      fill="#5275A3"
       class="cell"
     />
     <rect
       x="494" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="523" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="523" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="523" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="523" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="523" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="523" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="523" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="552" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="552" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="552" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="552" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="552" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="552" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="552" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="581" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="581" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="581" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="581" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="581" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="581" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="581" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="610" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="610" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="610" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="610" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="610" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="610" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="610" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="639" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="639" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="639" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="639" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="639" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="639" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="639" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="668" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="668" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="668" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="668" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="668" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="668" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="668" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="697" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="697" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="697" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="697" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="697" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="697" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="697" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="726" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="726" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="726" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="726" y="173"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="726" y="203"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="726" y="233"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="726" y="263"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="755" y="83"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="755" y="113"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="755" y="143"
       width="23" height="23"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class="cell"
     />
     <rect
       x="755" y="173"
       width="23" height="23"
       rx="3"
-      fill="#bccada"
+      fill="#E8EAF0"
       class="cell"
     />
     <text
@@ -1467,7 +1467,7 @@
       y="258"
       font-size="24"
       class="">
-      12 months   69
+      12 months   71
     </text>
         </g>
       </g>
@@ -1475,8 +1475,102 @@
       <path
         d="M1 1 H1174 L1199 26 V334 H26 L1 309 Z"
         fill="none"
-        stroke="#bdc9d8"
+        stroke="#A7BBDC"
         stroke-width="2"
         class="edge"
       />
-    </svg>
+    
+<style>
+
+.avatar-ascii {
+    opacity: 0;
+    animation: asciiMode 18s infinite;
+}
+
+.avatar-original {
+    animation: originalMode 18s infinite;
+}
+
+@keyframes asciiMode {
+    0%, 72%, 94%, 100% { opacity: 0; }
+    74%, 91% { opacity: 1; }
+}
+
+@keyframes originalMode {
+    0%, 72%, 94%, 100% { opacity: 1; }
+    74%, 91% { opacity: 0; }
+}
+
+.flower {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: sway 8s ease-in-out infinite;
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50% { transform: rotate(2deg); }
+}
+
+.stitch {
+    stroke-dasharray: 55;
+    stroke-dashoffset: 55;
+    animation: sew 1.2s ease forwards;
+}
+
+@keyframes sew {
+    to { stroke-dashoffset: 0; }
+}
+
+.halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: haloFloat 9s ease-in-out infinite;
+}
+
+@keyframes haloFloat {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+.wave {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: waveform 2.4s ease-in-out infinite;
+}
+
+@keyframes waveform {
+    0%,100% { transform: scaleY(.3); }
+    50% { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+    .avatar-ascii { opacity: 0; }
+    .avatar-original { opacity: 1; }
+    .stitch { stroke-dashoffset: 0; }
+}
+
+</style>
+
+<g class="halo" opacity=".45">
+
+    <ellipse
+        cx="1085"
+        cy="55"
+        rx="43"
+        ry="12"
+        fill="none"
+        stroke="#A7BBDC"
+        stroke-width="2"
+        stroke-dasharray="115 16 61 14"
+        transform="rotate(-14 1085 55)"
+    />
+
+    <text x="1077" y="84"
+          style="font-family:serif;
+                 font-size:19px;
+                 fill:#A7BBDC">IV</text>
+
+</g>
+</svg>

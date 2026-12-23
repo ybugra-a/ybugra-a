@@ -10,7 +10,7 @@
       <style>
   text {
     font-family: Arial, sans-serif;
-    fill: #edf1f6;
+    fill: #E8EAF0;
   }
 
   .bold {
@@ -19,11 +19,11 @@
 
   .mono, .drop {
     font-family: monospace;
-    fill: #bdc9d8;
+    fill: #A7BBDC;
   }
 
   .muted {
-    fill: #8895a5;
+    fill: #8795AD;
   }
 
   .edge {
@@ -143,8 +143,8 @@
 
       <path
         d="M1 1 H564 L589 26 V271 H26 L1 246 Z"
-        fill="#10141a"
-        stroke="#596675"
+        fill="#060912"
+        stroke="#293652"
         stroke-width="2"
       />
 
@@ -161,37 +161,37 @@
           
       <path
         d="M460 34 l10 -15"
-        stroke="#596675"
+        stroke="#293652"
         stroke-width="1.5"
       />
       <path
         d="M471 34 l10 -15"
-        stroke="#596675"
+        stroke="#293652"
         stroke-width="1.5"
       />
       <path
         d="M482 34 l10 -15"
-        stroke="#596675"
+        stroke="#293652"
         stroke-width="1.5"
       />
       <path
         d="M493 34 l10 -15"
-        stroke="#596675"
+        stroke="#293652"
         stroke-width="1.5"
       />
       <path
         d="M504 34 l10 -15"
-        stroke="#596675"
+        stroke="#293652"
         stroke-width="1.5"
       />
       <path
         d="M515 34 l10 -15"
-        stroke="#596675"
+        stroke="#293652"
         stroke-width="1.5"
       />
       <path
         d="M526 34 l10 -15"
-        stroke="#596675"
+        stroke="#293652"
         stroke-width="1.5"
       />
           
@@ -220,7 +220,7 @@
       x="30" y="204"
       width="530" height="2"
       rx="3"
-      fill="#242c35"
+      fill="#101A30"
       class=""
     />
     <text
@@ -236,8 +236,81 @@
       <path
         d="M1 1 H564 L589 26 V271 H26 L1 246 Z"
         fill="none"
-        stroke="#bdc9d8"
+        stroke="#A7BBDC"
         stroke-width="2"
         class="edge"
       />
-    </svg>
+    
+<style>
+
+.avatar-ascii {
+    opacity: 0;
+    animation: asciiMode 18s infinite;
+}
+
+.avatar-original {
+    animation: originalMode 18s infinite;
+}
+
+@keyframes asciiMode {
+    0%, 72%, 94%, 100% { opacity: 0; }
+    74%, 91% { opacity: 1; }
+}
+
+@keyframes originalMode {
+    0%, 72%, 94%, 100% { opacity: 1; }
+    74%, 91% { opacity: 0; }
+}
+
+.flower {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: sway 8s ease-in-out infinite;
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50% { transform: rotate(2deg); }
+}
+
+.stitch {
+    stroke-dasharray: 55;
+    stroke-dashoffset: 55;
+    animation: sew 1.2s ease forwards;
+}
+
+@keyframes sew {
+    to { stroke-dashoffset: 0; }
+}
+
+.halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: haloFloat 9s ease-in-out infinite;
+}
+
+@keyframes haloFloat {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+.wave {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: waveform 2.4s ease-in-out infinite;
+}
+
+@keyframes waveform {
+    0%,100% { transform: scaleY(.3); }
+    50% { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+    .avatar-ascii { opacity: 0; }
+    .avatar-original { opacity: 1; }
+    .stitch { stroke-dashoffset: 0; }
+}
+
+</style>
+</svg>
