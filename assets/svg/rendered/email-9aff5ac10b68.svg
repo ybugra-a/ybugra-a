@@ -1,0 +1,267 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+         width="234" height="52"
+         viewBox="0 0 234 52">
+
+        <title>E-MAIL</title>
+
+        
+<style>
+
+.v44-scan {
+    animation: obsidianScan 14s linear infinite;
+}
+
+@keyframes obsidianScan {
+    0% {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+    8% {
+        opacity: .09;
+    }
+    60% {
+        opacity: .04;
+    }
+    100% {
+        transform: translateY(430px);
+        opacity: 0;
+    }
+}
+
+.v44-glitch {
+    animation: obsidianGlitch 17s infinite;
+}
+
+@keyframes obsidianGlitch {
+    0%, 89%, 94%, 100% {
+        transform: translate(0,0);
+    }
+    90% {
+        transform: translate(-4px,1px);
+    }
+    91% {
+        transform: translate(5px,-1px);
+    }
+    92% {
+        transform: translate(-2px,0);
+    }
+}
+
+.v44-glitch-red {
+    animation: obsidianRed 17s infinite;
+    opacity: 0;
+}
+
+@keyframes obsidianRed {
+    0%,89%,94%,100% {
+        opacity: 0;
+    }
+    90% {
+        opacity: .6;
+        transform: translateX(6px);
+    }
+    92% {
+        opacity: .25;
+        transform: translateX(-5px);
+    }
+}
+
+.v44-glitch-blue {
+    animation: obsidianBlue 17s infinite;
+    opacity: 0;
+}
+
+@keyframes obsidianBlue {
+    0%,89%,94%,100% {
+        opacity: 0;
+    }
+    90% {
+        opacity: .65;
+        transform: translateX(-6px);
+    }
+    92% {
+        opacity: .3;
+        transform: translateX(5px);
+    }
+}
+
+.v44-spark {
+    animation: obsidianSpark 7s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+@keyframes obsidianSpark {
+    0%,70%,100% {
+        opacity: 0;
+        transform: scale(.2);
+    }
+    78% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+    88% {
+        opacity: .2;
+        transform: scale(.6);
+    }
+}
+
+.v44-signal {
+    animation: signalPulse 4s ease-in-out infinite;
+}
+
+@keyframes signalPulse {
+    0%,100% {
+        opacity: .1;
+    }
+    50% {
+        opacity: .85;
+    }
+}
+
+.v44-raven {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: ravenIdle 13s ease-in-out infinite;
+}
+
+@keyframes ravenIdle {
+    0%,65%,100% {
+        transform: rotate(0deg);
+    }
+    70% {
+        transform: rotate(7deg);
+    }
+    76% {
+        transform: rotate(-5deg);
+    }
+    83% {
+        transform: rotate(0deg);
+    }
+}
+
+.v44-wing {
+    transform-box: fill-box;
+    transform-origin: right center;
+    animation: wingMove 16s ease-in-out infinite;
+}
+
+@keyframes wingMove {
+    0%,77%,89%,100% {
+        transform: rotate(0deg);
+    }
+    80%,85% {
+        transform: rotate(22deg);
+    }
+    82%,87% {
+        transform: rotate(-9deg);
+    }
+}
+
+.v44-haze {
+    animation: hazeMove 70s ease-in-out infinite;
+}
+
+@keyframes hazeMove {
+    0%,100% {
+        transform: translateX(-80px);
+        opacity: .04;
+    }
+    50% {
+        transform: translateX(100px);
+        opacity: .15;
+    }
+}
+
+.v44-link {
+    animation: linkLight 8s ease-in-out infinite;
+}
+
+@keyframes linkLight {
+    0%,100% {
+        opacity: .4;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.v44-petal {
+    animation: crimsonFall 12s linear infinite;
+}
+
+@keyframes crimsonFall {
+    0% {
+        opacity: 0;
+        transform: translate(0,0);
+    }
+    15% {
+        opacity: .9;
+    }
+    55% {
+        transform: translate(-18px,40px);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-45px,95px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+    }
+
+    .v44-glitch-red,
+    .v44-glitch-blue,
+    .v44-scan,
+    .v44-petal {
+        display: none;
+    }
+}
+
+</style>
+
+
+        <path
+            d="M1 1H221L233 13V51H13L1 39Z"
+            fill="#060912"
+            stroke="#34496B"
+            stroke-width="2"
+        />
+
+        <path
+            d="M10 17V9H32
+               M202 43H224V34"
+            stroke="#A7BBDC"
+            stroke-width="1.5"
+            fill="none"
+            class="v44-link"
+        />
+
+        
+    <g stroke="#A7BBDC"
+       stroke-width="2"
+       fill="none">
+
+        <rect x="21" y="17"
+              width="29" height="20"/>
+
+        <path d="M21 17L35 28L50 17
+                 M21 37L31 25
+                 M50 37L40 25"/>
+
+    </g>
+    
+
+        <text
+            x="65" y="33"
+            font-family="monospace"
+            font-weight="bold"
+            font-size="18"
+            letter-spacing="2"
+            fill="#D7E1F2">
+            E-MAIL
+        </text>
+
+    </svg>

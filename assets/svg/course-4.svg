@@ -792,4 +792,246 @@
 }
 
 </style>
-<rect x="528" y="42" width="2" height="2" fill="#B6C9E1" class="v43-dust" style="animation-duration:7.12s;animation-delay:-8.49s"/><rect x="568" y="58" width="2" height="2" fill="#B6C9E1" class="v43-dust" style="animation-duration:8.00s;animation-delay:-8.34s"/><rect x="507" y="62" width="1" height="1" fill="#B6C9E1" class="v43-dust" style="animation-duration:10.21s;animation-delay:-3.57s"/><rect x="563" y="57" width="2" height="2" fill="#B6C9E1" class="v43-dust" style="animation-duration:9.70s;animation-delay:-0.45s"/><rect x="564" y="76" width="2" height="2" fill="#B6C9E1" class="v43-dust" style="animation-duration:6.83s;animation-delay:-0.92s"/><rect x="543" y="65" width="2" height="2" fill="#B6C9E1" class="v43-dust" style="animation-duration:11.05s;animation-delay:-8.12s"/></svg>
+<rect x="528" y="42" width="2" height="2" fill="#B6C9E1" class="v43-dust" style="animation-duration:7.12s;animation-delay:-8.49s"/><rect x="568" y="58" width="2" height="2" fill="#B6C9E1" class="v43-dust" style="animation-duration:8.00s;animation-delay:-8.34s"/><rect x="507" y="62" width="1" height="1" fill="#B6C9E1" class="v43-dust" style="animation-duration:10.21s;animation-delay:-3.57s"/><rect x="563" y="57" width="2" height="2" fill="#B6C9E1" class="v43-dust" style="animation-duration:9.70s;animation-delay:-0.45s"/><rect x="564" y="76" width="2" height="2" fill="#B6C9E1" class="v43-dust" style="animation-duration:6.83s;animation-delay:-0.92s"/><rect x="543" y="65" width="2" height="2" fill="#B6C9E1" class="v43-dust" style="animation-duration:11.05s;animation-delay:-8.12s"/>
+<style>
+
+.v44-scan {
+    animation: obsidianScan 14s linear infinite;
+}
+
+@keyframes obsidianScan {
+    0% {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+    8% {
+        opacity: .09;
+    }
+    60% {
+        opacity: .04;
+    }
+    100% {
+        transform: translateY(430px);
+        opacity: 0;
+    }
+}
+
+.v44-glitch {
+    animation: obsidianGlitch 17s infinite;
+}
+
+@keyframes obsidianGlitch {
+    0%, 89%, 94%, 100% {
+        transform: translate(0,0);
+    }
+    90% {
+        transform: translate(-4px,1px);
+    }
+    91% {
+        transform: translate(5px,-1px);
+    }
+    92% {
+        transform: translate(-2px,0);
+    }
+}
+
+.v44-glitch-red {
+    animation: obsidianRed 17s infinite;
+    opacity: 0;
+}
+
+@keyframes obsidianRed {
+    0%,89%,94%,100% {
+        opacity: 0;
+    }
+    90% {
+        opacity: .6;
+        transform: translateX(6px);
+    }
+    92% {
+        opacity: .25;
+        transform: translateX(-5px);
+    }
+}
+
+.v44-glitch-blue {
+    animation: obsidianBlue 17s infinite;
+    opacity: 0;
+}
+
+@keyframes obsidianBlue {
+    0%,89%,94%,100% {
+        opacity: 0;
+    }
+    90% {
+        opacity: .65;
+        transform: translateX(-6px);
+    }
+    92% {
+        opacity: .3;
+        transform: translateX(5px);
+    }
+}
+
+.v44-spark {
+    animation: obsidianSpark 7s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+@keyframes obsidianSpark {
+    0%,70%,100% {
+        opacity: 0;
+        transform: scale(.2);
+    }
+    78% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+    88% {
+        opacity: .2;
+        transform: scale(.6);
+    }
+}
+
+.v44-signal {
+    animation: signalPulse 4s ease-in-out infinite;
+}
+
+@keyframes signalPulse {
+    0%,100% {
+        opacity: .1;
+    }
+    50% {
+        opacity: .85;
+    }
+}
+
+.v44-raven {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: ravenIdle 13s ease-in-out infinite;
+}
+
+@keyframes ravenIdle {
+    0%,65%,100% {
+        transform: rotate(0deg);
+    }
+    70% {
+        transform: rotate(7deg);
+    }
+    76% {
+        transform: rotate(-5deg);
+    }
+    83% {
+        transform: rotate(0deg);
+    }
+}
+
+.v44-wing {
+    transform-box: fill-box;
+    transform-origin: right center;
+    animation: wingMove 16s ease-in-out infinite;
+}
+
+@keyframes wingMove {
+    0%,77%,89%,100% {
+        transform: rotate(0deg);
+    }
+    80%,85% {
+        transform: rotate(22deg);
+    }
+    82%,87% {
+        transform: rotate(-9deg);
+    }
+}
+
+.v44-haze {
+    animation: hazeMove 70s ease-in-out infinite;
+}
+
+@keyframes hazeMove {
+    0%,100% {
+        transform: translateX(-80px);
+        opacity: .04;
+    }
+    50% {
+        transform: translateX(100px);
+        opacity: .15;
+    }
+}
+
+.v44-link {
+    animation: linkLight 8s ease-in-out infinite;
+}
+
+@keyframes linkLight {
+    0%,100% {
+        opacity: .4;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.v44-petal {
+    animation: crimsonFall 12s linear infinite;
+}
+
+@keyframes crimsonFall {
+    0% {
+        opacity: 0;
+        transform: translate(0,0);
+    }
+    15% {
+        opacity: .9;
+    }
+    55% {
+        transform: translate(-18px,40px);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-45px,95px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+    }
+
+    .v44-glitch-red,
+    .v44-glitch-blue,
+    .v44-scan,
+    .v44-petal {
+        display: none;
+    }
+}
+
+</style>
+
+    <defs>
+        <pattern
+            id="obsidianCRT4"
+            width="4"
+            height="4"
+            patternUnits="userSpaceOnUse">
+
+            <rect
+                x="0" y="0"
+                width="4" height="1"
+                fill="#020308"
+                opacity=".13"
+            />
+
+        </pattern>
+    </defs>
+
+    <rect
+        x="8" y="8"
+        width="574.0"
+        height="216.0"
+        fill="url(#obsidianCRT4)"
+        pointer-events="none"
+    />
+    </svg>

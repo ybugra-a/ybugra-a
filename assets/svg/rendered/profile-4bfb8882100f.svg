@@ -904,4 +904,246 @@
     class="v43-breathe"
 />
 
-<rect x="1063" y="122" width="2" height="2" fill="#A51D38" class="v43-dust" style="animation-duration:9.56s;animation-delay:-6.66s"/><rect x="1141" y="113" width="2" height="2" fill="#A51D38" class="v43-dust" style="animation-duration:5.91s;animation-delay:-5.31s"/><rect x="1057" y="122" width="1" height="1" fill="#A51D38" class="v43-dust" style="animation-duration:8.02s;animation-delay:-8.38s"/><rect x="1107" y="86" width="2" height="2" fill="#A51D38" class="v43-dust" style="animation-duration:10.84s;animation-delay:-0.85s"/><rect x="1131" y="118" width="3" height="3" fill="#A51D38" class="v43-dust" style="animation-duration:10.21s;animation-delay:-9.49s"/><rect x="1131" y="117" width="2" height="2" fill="#A51D38" class="v43-dust" style="animation-duration:10.95s;animation-delay:-4.87s"/><rect x="1126" y="155" width="3" height="3" fill="#A51D38" class="v43-dust" style="animation-duration:9.70s;animation-delay:-8.89s"/><rect x="1111" y="125" width="1" height="1" fill="#A51D38" class="v43-dust" style="animation-duration:7.42s;animation-delay:-5.95s"/><rect x="1111" y="118" width="3" height="3" fill="#A51D38" class="v43-dust" style="animation-duration:8.88s;animation-delay:-7.48s"/><rect x="1047" y="141" width="3" height="3" fill="#A51D38" class="v43-dust" style="animation-duration:8.75s;animation-delay:-2.93s"/><rect x="1052" y="151" width="2" height="2" fill="#A51D38" class="v43-dust" style="animation-duration:6.77s;animation-delay:-4.59s"/><rect x="1107" y="120" width="3" height="3" fill="#A51D38" class="v43-dust" style="animation-duration:11.22s;animation-delay:-5.77s"/><rect x="1100" y="115" width="2" height="2" fill="#A51D38" class="v43-dust" style="animation-duration:11.21s;animation-delay:-7.02s"/><path d="M40 251H551.0M649.0 251H1160" stroke="#293652" stroke-width="1" opacity=".65"/><ellipse cx="569.0" cy="251" rx="9" ry="4" stroke="#61799D" stroke-width="1.7" fill="none"/><ellipse cx="583.0" cy="251" rx="9" ry="4" stroke="#61799D" stroke-width="1.7" fill="none"/><ellipse cx="617.0" cy="251" rx="9" ry="4" stroke="#61799D" stroke-width="1.7" fill="none"/><ellipse cx="631.0" cy="251" rx="9" ry="4" stroke="#61799D" stroke-width="1.7" fill="none"/><path d="M603.0 243l-7 8h6l-6 8" fill="none" stroke="#A51D38" stroke-width="2"/></svg>
+<rect x="1063" y="122" width="2" height="2" fill="#A51D38" class="v43-dust" style="animation-duration:9.56s;animation-delay:-6.66s"/><rect x="1141" y="113" width="2" height="2" fill="#A51D38" class="v43-dust" style="animation-duration:5.91s;animation-delay:-5.31s"/><rect x="1057" y="122" width="1" height="1" fill="#A51D38" class="v43-dust" style="animation-duration:8.02s;animation-delay:-8.38s"/><rect x="1107" y="86" width="2" height="2" fill="#A51D38" class="v43-dust" style="animation-duration:10.84s;animation-delay:-0.85s"/><rect x="1131" y="118" width="3" height="3" fill="#A51D38" class="v43-dust" style="animation-duration:10.21s;animation-delay:-9.49s"/><rect x="1131" y="117" width="2" height="2" fill="#A51D38" class="v43-dust" style="animation-duration:10.95s;animation-delay:-4.87s"/><rect x="1126" y="155" width="3" height="3" fill="#A51D38" class="v43-dust" style="animation-duration:9.70s;animation-delay:-8.89s"/><rect x="1111" y="125" width="1" height="1" fill="#A51D38" class="v43-dust" style="animation-duration:7.42s;animation-delay:-5.95s"/><rect x="1111" y="118" width="3" height="3" fill="#A51D38" class="v43-dust" style="animation-duration:8.88s;animation-delay:-7.48s"/><rect x="1047" y="141" width="3" height="3" fill="#A51D38" class="v43-dust" style="animation-duration:8.75s;animation-delay:-2.93s"/><rect x="1052" y="151" width="2" height="2" fill="#A51D38" class="v43-dust" style="animation-duration:6.77s;animation-delay:-4.59s"/><rect x="1107" y="120" width="3" height="3" fill="#A51D38" class="v43-dust" style="animation-duration:11.22s;animation-delay:-5.77s"/><rect x="1100" y="115" width="2" height="2" fill="#A51D38" class="v43-dust" style="animation-duration:11.21s;animation-delay:-7.02s"/><path d="M40 251H551.0M649.0 251H1160" stroke="#293652" stroke-width="1" opacity=".65"/><ellipse cx="569.0" cy="251" rx="9" ry="4" stroke="#61799D" stroke-width="1.7" fill="none"/><ellipse cx="583.0" cy="251" rx="9" ry="4" stroke="#61799D" stroke-width="1.7" fill="none"/><ellipse cx="617.0" cy="251" rx="9" ry="4" stroke="#61799D" stroke-width="1.7" fill="none"/><ellipse cx="631.0" cy="251" rx="9" ry="4" stroke="#61799D" stroke-width="1.7" fill="none"/><path d="M603.0 243l-7 8h6l-6 8" fill="none" stroke="#A51D38" stroke-width="2"/>
+<style>
+
+.v44-scan {
+    animation: obsidianScan 14s linear infinite;
+}
+
+@keyframes obsidianScan {
+    0% {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+    8% {
+        opacity: .09;
+    }
+    60% {
+        opacity: .04;
+    }
+    100% {
+        transform: translateY(430px);
+        opacity: 0;
+    }
+}
+
+.v44-glitch {
+    animation: obsidianGlitch 17s infinite;
+}
+
+@keyframes obsidianGlitch {
+    0%, 89%, 94%, 100% {
+        transform: translate(0,0);
+    }
+    90% {
+        transform: translate(-4px,1px);
+    }
+    91% {
+        transform: translate(5px,-1px);
+    }
+    92% {
+        transform: translate(-2px,0);
+    }
+}
+
+.v44-glitch-red {
+    animation: obsidianRed 17s infinite;
+    opacity: 0;
+}
+
+@keyframes obsidianRed {
+    0%,89%,94%,100% {
+        opacity: 0;
+    }
+    90% {
+        opacity: .6;
+        transform: translateX(6px);
+    }
+    92% {
+        opacity: .25;
+        transform: translateX(-5px);
+    }
+}
+
+.v44-glitch-blue {
+    animation: obsidianBlue 17s infinite;
+    opacity: 0;
+}
+
+@keyframes obsidianBlue {
+    0%,89%,94%,100% {
+        opacity: 0;
+    }
+    90% {
+        opacity: .65;
+        transform: translateX(-6px);
+    }
+    92% {
+        opacity: .3;
+        transform: translateX(5px);
+    }
+}
+
+.v44-spark {
+    animation: obsidianSpark 7s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+@keyframes obsidianSpark {
+    0%,70%,100% {
+        opacity: 0;
+        transform: scale(.2);
+    }
+    78% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+    88% {
+        opacity: .2;
+        transform: scale(.6);
+    }
+}
+
+.v44-signal {
+    animation: signalPulse 4s ease-in-out infinite;
+}
+
+@keyframes signalPulse {
+    0%,100% {
+        opacity: .1;
+    }
+    50% {
+        opacity: .85;
+    }
+}
+
+.v44-raven {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: ravenIdle 13s ease-in-out infinite;
+}
+
+@keyframes ravenIdle {
+    0%,65%,100% {
+        transform: rotate(0deg);
+    }
+    70% {
+        transform: rotate(7deg);
+    }
+    76% {
+        transform: rotate(-5deg);
+    }
+    83% {
+        transform: rotate(0deg);
+    }
+}
+
+.v44-wing {
+    transform-box: fill-box;
+    transform-origin: right center;
+    animation: wingMove 16s ease-in-out infinite;
+}
+
+@keyframes wingMove {
+    0%,77%,89%,100% {
+        transform: rotate(0deg);
+    }
+    80%,85% {
+        transform: rotate(22deg);
+    }
+    82%,87% {
+        transform: rotate(-9deg);
+    }
+}
+
+.v44-haze {
+    animation: hazeMove 70s ease-in-out infinite;
+}
+
+@keyframes hazeMove {
+    0%,100% {
+        transform: translateX(-80px);
+        opacity: .04;
+    }
+    50% {
+        transform: translateX(100px);
+        opacity: .15;
+    }
+}
+
+.v44-link {
+    animation: linkLight 8s ease-in-out infinite;
+}
+
+@keyframes linkLight {
+    0%,100% {
+        opacity: .4;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.v44-petal {
+    animation: crimsonFall 12s linear infinite;
+}
+
+@keyframes crimsonFall {
+    0% {
+        opacity: 0;
+        transform: translate(0,0);
+    }
+    15% {
+        opacity: .9;
+    }
+    55% {
+        transform: translate(-18px,40px);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-45px,95px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+    }
+
+    .v44-glitch-red,
+    .v44-glitch-blue,
+    .v44-scan,
+    .v44-petal {
+        display: none;
+    }
+}
+
+</style>
+
+    <defs>
+        <pattern
+            id="obsidianCRT9"
+            width="4"
+            height="4"
+            patternUnits="userSpaceOnUse">
+
+            <rect
+                x="0" y="0"
+                width="4" height="1"
+                fill="#020308"
+                opacity=".13"
+            />
+
+        </pattern>
+    </defs>
+
+    <rect
+        x="8" y="8"
+        width="1184.0"
+        height="254.0"
+        fill="url(#obsidianCRT9)"
+        pointer-events="none"
+    />
+    </svg>
