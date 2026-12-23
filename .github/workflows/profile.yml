@@ -1,4 +1,4 @@
-name: Silver Rain V3
+name: Silver Rain V4 - Midnight Ink
 
 on:
   workflow_dispatch:
@@ -9,6 +9,7 @@ on:
   push:
     paths:
       - "engine.mjs"
+      - "midnight.py"
       - ".github/workflows/profile.yml"
       - "assets/footer.png"
 
@@ -24,24 +25,37 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
-      - name: Validate engine
-        run: node --check engine.mjs
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-      - name: Generate SVG components
+      - name: Install rendering dependencies
+        run: pip install pillow
+
+      - name: Validate source code
+        run: |
+          node --check engine.mjs
+          python -m py_compile midnight.py
+
+      - name: Generate base components
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
         run: node engine.mjs
 
-      - name: Validate SVG files
+      - name: Apply Midnight Ink
+        run: python midnight.py
+
+      - name: Validate SVG components
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -50,16 +64,16 @@ jobs:
           files = list(Path("assets/svg").glob("*.svg"))
 
           if not files:
-              raise RuntimeError("No SVG files generated")
+              raise RuntimeError("No SVG generated")
 
           for file in files:
               ET.parse(file)
               print("Valid:", file.name)
 
-          print("All SVG files validated.")
+          print("Validated", len(files), "components")
           PY
 
-      - name: Publish generated components
+      - name: Publish Midnight Ink
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -67,6 +81,6 @@ jobs:
           git add README.md assets/svg/
 
           if ! git diff --cached --quiet; then
-            git commit -m "Silver Rain V3 | Refresh SVG components"
+            git commit -m "Silver Rain V4 | Midnight Ink"
             git push
           fi
