@@ -1,4 +1,4 @@
-name: Silver Rain
+name: Silver Rain v2
 
 on:
   workflow_dispatch:
@@ -6,8 +6,8 @@ on:
     - cron: "17 3 * * *"
   push:
     paths:
-      - "assets/manga.png"
       - ".github/workflows/profile.yml"
+      - "assets/footer.png"
 
 permissions:
   contents: write
@@ -23,8 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
@@ -34,7 +33,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y fonts-dejavu-core
 
-      - name: Generate profile assets
+      - name: Generate Silver Rain
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
@@ -47,55 +46,173 @@ jobs:
           from collections import Counter
           from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-          username = os.environ["USERNAME"]
-          token = os.environ["GITHUB_TOKEN"]
+          USER = os.environ["USERNAME"]
+          TOKEN = os.environ["GITHUB_TOKEN"]
 
-          assets = Path("assets")
-          assets.mkdir(exist_ok=True)
+          A = Path("assets")
+          A.mkdir(exist_ok=True)
 
-          headers = {
-              "Authorization": f"Bearer {token}",
+          api = requests.Session()
+          api.headers.update({
+              "Authorization": f"Bearer {TOKEN}",
               "Accept": "application/vnd.github+json"
-          }
+          })
 
-          def get(url):
-              response = requests.get(
-                  url, headers=headers, timeout=30
-              )
-              response.raise_for_status()
-              return response.json()
+          # -------------------------
+          # THEME
+          # -------------------------
+
+          BG = "#0D1117"
+          CARD = "#101318"
+          INK = "#080A0D"
+          WHITE = "#E8EAF0"
+          SILVER = "#B7C1CF"
+          MUTED = "#969EAA"
+          BORDER = "#59616D"
+          LINE = "#303640"
+          DIM = "#1D222A"
 
           def font(size, bold=False, mono=False):
               family = "DejaVuSansMono" if mono else "DejaVuSans"
-              suffix = "-Bold" if bold else ""
+              weight = "-Bold" if bold else ""
               return ImageFont.truetype(
-                  f"/usr/share/fonts/truetype/dejavu/{family}{suffix}.ttf",
+                  f"/usr/share/fonts/truetype/dejavu/{family}{weight}.ttf",
                   size
               )
 
-          user = get(
-              f"https://api.github.com/users/{username}"
-          )
+          def text(d, x, y, value, size=24,
+                   color=WHITE, bold=False, mono=False):
+              d.text(
+                  (x, y), str(value),
+                  font=font(size, bold, mono),
+                  fill=color
+              )
+
+          def fit(d, x, y, value, width,
+                  size=30, color=WHITE, bold=True):
+              value = str(value)
+
+              while size > 15 and d.textlength(
+                  value, font=font(size, bold)
+              ) > width:
+                  size -= 1
+
+              while value and d.textlength(
+                  value, font=font(size, bold)
+              ) > width:
+                  value = value[:-1]
+
+              text(d, x, y, value, size, color, bold)
+
+          def paragraph(d, x, y, value, width,
+                        size=24, maxlines=3, color=MUTED):
+              f = font(size)
+              lines = []
+              current = ""
+
+              for word in value.split():
+                  candidate = (current + " " + word).strip()
+
+                  if d.textlength(candidate, font=f) <= width:
+                      current = candidate
+                  else:
+                      if current:
+                          lines.append(current)
+                      current = word
+
+              if current:
+                  lines.append(current)
+
+              if len(lines) > maxlines:
+                  lines = lines[:maxlines]
+                  lines[-1] = lines[-1].rstrip(".,") + "..."
+
+              for i, line in enumerate(lines):
+                  while line and d.textlength(line, font=f) > width:
+                      line = line[:-1]
+
+                  text(d, x, y + i * (size + 11),
+                       line, size, color)
+
+          def panel(w, h):
+              im = Image.new("RGB", (w, h), BG)
+              d = ImageDraw.Draw(im)
+
+              d.rounded_rectangle(
+                  (3, 3, w-4, h-4),
+                  radius=14,
+                  fill=CARD,
+                  outline=BORDER,
+                  width=2
+              )
+
+              # Corner marks
+              d.line((17, 4, 84, 4), fill=SILVER, width=3)
+              d.line((4, 17, 4, 58), fill=SILVER, width=3)
+
+              d.line(
+                  (w-84, h-5, w-17, h-5),
+                  fill=SILVER, width=3
+              )
+
+              d.line(
+                  (w-5, h-58, w-5, h-17),
+                  fill=SILVER, width=3
+              )
+
+              # Manga hatch detail
+              for i in range(7):
+                  xx = w - 101 + i * 10
+                  d.line(
+                      (xx, 34, xx+12, 17),
+                      fill=BORDER, width=2
+                  )
+
+              return im, d
+
+          def label(d, value):
+              text(d, 32, 27, value, 18,
+                   SILVER, True, True)
+
+          def save(im, name):
+              im.save(A / name, optimize=True)
+
+          # -------------------------
+          # GITHUB DATA
+          # -------------------------
+
+          def get(url):
+              response = api.get(url, timeout=30)
+              response.raise_for_status()
+              return response.json()
+
+          user = get(f"https://api.github.com/users/{USER}")
 
           repos = []
           page = 1
 
           while True:
               batch = get(
-                  f"https://api.github.com/users/{username}/repos"
-                  f"?per_page=100&page={page}&type=owner"
+                  f"https://api.github.com/users/{USER}/repos"
+                  f"?type=owner&per_page=100&page={page}"
               )
               repos.extend(batch)
+
               if len(batch) < 100:
                   break
+
               page += 1
 
-          languages = Counter()
+          repos = [
+              r for r in repos
+              if not r["fork"]
+              and r["name"].lower() != USER.lower()
+          ]
+
+          langs = Counter()
 
           for repo in repos:
-              if repo["fork"] or repo["name"] == username:
-                  continue
-              languages.update(get(repo["languages_url"]))
+              langs.update(get(repo["languages_url"]))
 
           query = """
           query($login: String!) {
@@ -105,9 +222,9 @@ jobs:
                   totalContributions
                   weeks {
                     contributionDays {
-                      contributionCount
-                      weekday
                       date
+                      weekday
+                      contributionCount
                     }
                   }
                 }
@@ -116,281 +233,533 @@ jobs:
           }
           """
 
-          response = requests.post(
+          response = api.post(
               "https://api.github.com/graphql",
-              headers=headers,
               json={
                   "query": query,
-                  "variables": {"login": username}
+                  "variables": {"login": USER}
               },
               timeout=30
           )
 
           response.raise_for_status()
-          result = response.json()
+          data = response.json()
 
-          if result.get("errors"):
-              raise RuntimeError(result["errors"])
+          if data.get("errors"):
+              raise RuntimeError(data["errors"])
 
-          calendar = result["data"]["user"][
+          calendar = data["data"]["user"][
               "contributionsCollection"
           ]["contributionCalendar"]
 
           weeks = calendar["weeks"]
+          total = calendar["totalContributions"]
+
           days = [
-              day
-              for week in weeks
+              day for week in weeks
               for day in week["contributionDays"]
           ]
 
-          streak = 0
           best = 0
+          count = 0
 
           for day in days:
               if day["contributionCount"]:
-                  streak += 1
-                  best = max(best, streak)
+                  count += 1
+                  best = max(best, count)
               else:
-                  streak = 0
+                  count = 0
 
-          avatar_response = requests.get(
-              user["avatar_url"], timeout=30
-          )
-          avatar_response.raise_for_status()
+          current = 0
+          history = days[:]
+
+          if history and not history[-1]["contributionCount"]:
+              history.pop()
+
+          for day in reversed(history):
+              if not day["contributionCount"]:
+                  break
+              current += 1
+
+          # -------------------------
+          # HEADER
+          # -------------------------
+
+          res = requests.get(user["avatar_url"], timeout=30)
+          res.raise_for_status()
 
           avatar = Image.open(
-              io.BytesIO(avatar_response.content)
+              io.BytesIO(res.content)
           ).convert("RGB")
 
-          avatar = ImageOps.fit(avatar, (470, 470))
+          avatar = ImageOps.fit(avatar, (326, 326))
 
-          black = "#080808"
-          white = "#F1F1F1"
-          grey = "#AAAAAA"
+          im, d = panel(1200, 406)
 
-          # HEADER
-
-          header = Image.new("RGB", (1200, 520), black)
-          draw = ImageDraw.Draw(header)
-
-          draw.rectangle(
-              (13, 13, 1186, 506),
-              outline=white, width=3
+          d.rounded_rectangle(
+              (29, 29, 371, 371),
+              radius=12, outline=SILVER, width=2
           )
 
-          header.paste(avatar, (25, 25))
+          im.paste(avatar, (37, 37))
 
-          draw.line(
-              (500, 25, 500, 495),
-              fill=white, width=3
-          )
+          d.line((398, 36, 398, 368), fill=LINE, width=2)
 
-          draw.text(
-              (540, 48),
-              f"@{username}",
-              font=font( sixty := 60, True),
-              fill=white
-          )
+          text(d, 433, 32,
+               "PROFILE  /  01", 18, SILVER, True, True)
 
-          draw.text(
-              (543, 137),
-              "Network Engineering / Systems",
-              font=font(24, mono=True),
-              fill=grey
-          )
+          fit(d, 430, 68, f"@{USER}", 720, 56)
 
-          stats = [
-              (calendar["totalContributions"], "CONTRIBUTIONS"),
-              (user["public_repos"], "PUBLIC REPOS"),
+          text(d, 433, 143,
+               "Network Engineering / Systems",
+               25, MUTED, False, True)
+
+          metrics = [
+              (total, "CONTRIBUTIONS / 12M"),
+              (user["public_repos"], "REPOSITORIES"),
               (best, "BEST STREAK / 12M"),
-              (len(languages), "LANGUAGES")
+              (len(langs), "LANGUAGES")
           ]
 
-          for index, (value, label) in enumerate(stats):
-              x = 540 + (index % 2) * 315
-              y = 215 + (index // 2) * 130
+          for i, (value, title) in enumerate(metrics):
+              x = 430 + (i % 2) * 365
+              y = 196 + (i // 2) * 91
 
-              draw.rectangle(
-                  (x, y, x + 290, y + 110),
-                  outline=white, width=2
+              d.rounded_rectangle(
+                  (x, y, x+345, y+78),
+                  radius=8, fill=INK,
+                  outline=LINE, width=2
               )
 
-              draw.text(
-                  (x + 16, y + 6),
-                  str(value),
-                  font=font(46, True),
-                  fill=white
+              text(d, x+16, y+4, value, 32, WHITE, True)
+              text(d, x+17, y+48, title, 16,
+                   MUTED, False, True)
+
+          save(im, "header.png")
+
+          # -------------------------
+          # ABOUT
+          # -------------------------
+
+          im, d = panel(1200, 248)
+
+          label(d, "01  /  PROFILE")
+
+          text(d, 32, 71,
+               "Computer Programming Student",
+               35, WHITE, True)
+
+          paragraph(
+              d, 33, 132,
+              "I explore network infrastructure, cybersecurity "
+              "and automation through hands-on projects and "
+              "laboratory environments.",
+              1120, 25, 3
+          )
+
+          save(im, "about.png")
+
+          # -------------------------
+          # EDUCATION
+          # -------------------------
+
+          im, d = panel(1200, 278)
+
+          label(d, "02  /  ACADEMIC RECORD")
+
+          text(d, 32, 78,
+               "Ankara Medipol University",
+               36, WHITE, True)
+
+          text(d, 33, 137,
+               "Associate Degree in Computer Programming",
+               25, SILVER)
+
+          text(d, 33, 204,
+               "2025 - 2027 (EXPECTED)  /  ENGLISH",
+               19, MUTED, False, True)
+
+          d.line((850, 58, 850, 227), fill=LINE, width=2)
+
+          text(d, 899, 65,
+               "CUMULATIVE GPA",
+               18, SILVER, True, True)
+
+          text(d, 894, 99,
+               "3.81",
+               62, WHITE, True)
+
+          text(d, 1067, 132,
+               "/ 4.00", 22, MUTED)
+
+          save(im, "education.png")
+
+          courses = [
+              (
+                  "COMPLETED / 01",
+                  "Computer Science",
+                  [
+                      "Algorithms & Programming",
+                      "Data Structures",
+                      "Software Engineering"
+                  ]
+              ),
+              (
+                  "COMPLETED / 02",
+                  "Systems & Data",
+                  [
+                      "Computer Hardware",
+                      "Database",
+                      "Data Mining"
+                  ]
+              ),
+              (
+                  "COMPLETED / 03",
+                  "AI & Mathematics",
+                  [
+                      "Prompt Engineering",
+                      "AI Data Security and Ethics",
+                      "Mathematics I & II"
+                  ]
+              ),
+              (
+                  "IN PROGRESS / 04",
+                  "Current Coursework",
+                  [
+                      "Graph Theory / Image Processing",
+                      "Digital Logic / Microprocessors",
+                      "OOP / Mobile Software"
+                  ]
               )
-
-              draw.text(
-                  (x + 17, y + 72),
-                  label,
-                  font=font(17, mono=True),
-                  fill=grey
-              )
-
-          header.save(assets / "header.png")
-
-          # MANGA PROJECT PANELS
-
-          manga = Image.open(
-              assets / "manga.png"
-          ).convert("RGB")
-
-          width, height = manga.size
-
-          regions = [
-              (0.000, 0.370, 0.500, 0.493),
-              (0.500, 0.370, 1.000, 0.493),
-              (0.000, 0.494, 0.500, 0.630),
-              (0.500, 0.494, 1.000, 0.630)
           ]
 
-          for index, region in enumerate(regions, 1):
-              x1, y1, x2, y2 = region
+          for i, (tag, title, items) in enumerate(courses, 1):
+              im, d = panel(590, 265)
 
-              panel = manga.crop((
-                  round(x1 * width),
-                  round(y1 * height),
-                  round(x2 * width),
-                  round(y2 * height)
-              ))
+              label(d, tag)
 
-              panel.save(assets / f"project-{index}.png")
+              fit(d, 31, 70, title, 525, 31)
 
-          # REPOSITORY LANGUAGES & ACTIVITY
+              d.line((32, 123, 554, 123),
+                     fill=LINE, width=2)
 
-          top = languages.most_common(6)
-          total = sum(languages.values())
+              for j, item in enumerate(items):
+                  text(d, 32, 142+j*34,
+                       item, 21, MUTED)
 
-          graph_y = 135 + 60 * len(top)
+              save(im, f"course-{i}.png")
 
-          analytics = Image.new(
-              "RGB", (1200, graph_y + 350), black
-          )
+          # -------------------------
+          # TECHNICAL BACKGROUND
+          # -------------------------
 
-          draw = ImageDraw.Draw(analytics)
+          im, d = panel(1200, 365)
 
-          draw.rectangle(
-              (8, 8, 1191, analytics.height - 9),
-              outline=white, width=3
-          )
+          label(d, "03  /  TECHNICAL BACKGROUND")
 
-          draw.text(
-              (40, 30),
-              "Repository languages",
-              font=font(36, True),
-              fill=white
-          )
+          skills = [
+              (
+                  "Infrastructure",
+                  "Windows Server / Active Directory / DNS / DHCP"
+              ),
+              (
+                  "Virtualization",
+                  "VMware / Virtual Machines"
+              ),
+              (
+                  "Networking",
+                  "TCP/IP / Routing / Switching / Security Fundamentals"
+              ),
+              (
+                  "Computer Science",
+                  "Data Structures / Algorithms / OOP / Databases"
+              ),
+              (
+                  "Environment",
+                  "Git / GitHub / Visual Studio / Android Studio"
+              )
+          ]
+
+          for i, (title, value) in enumerate(skills):
+              y = 82 + i*54
+
+              text(d, 32, y, title,
+                   22, WHITE, True)
+
+              fit(d, 312, y, value,
+                  840, 22, MUTED, False)
+
+              if i < len(skills)-1:
+                  d.line((32, y+39, 1167, y+39),
+                         fill=LINE, width=1)
+
+          save(im, "technical.png")
+
+          # -------------------------
+          # DYNAMIC PROJECT PANELS
+          # -------------------------
+
+          priority = [
+              "SetupWizard",
+              "Cuartra_Course_MVP",
+              "GPA-Calculator",
+              "Hotel_Registration_System"
+          ]
+
+          fallback = {
+              "SetupWizard":
+                  "Software deployment for domain environments.",
+              "Cuartra_Course_MVP":
+                  "A personal calendar application.",
+              "GPA-Calculator":
+                  "A lightweight academic GPA calculator.",
+              "Hotel_Registration_System":
+                  "Hotel guest registration and record management."
+          }
+
+          featured = sorted(
+              repos,
+              key=lambda r: (
+                  priority.index(r["name"])
+                  if r["name"] in priority else 100,
+                  -r["stargazers_count"],
+                  r["name"].lower()
+              )
+          )[:4]
+
+          for i, repo in enumerate(featured, 1):
+              im, d = panel(590, 300)
+
+              label(d, f"CH. 0{i}  /  REPOSITORY")
+
+              fit(d, 31, 72,
+                  repo["name"],
+                  530, 31)
+
+              description = (
+                  repo.get("description")
+                  or fallback.get(
+                      repo["name"],
+                      "Personal development project."
+                  )
+              )
+
+              paragraph(
+                  d, 33, 127,
+                  description,
+                  523, 21, 3
+              )
+
+              d.line(
+                  (32, 239, 554, 239),
+                  fill=LINE, width=2
+              )
+
+              text(d, 32, 255,
+                   f"★ {repo['stargazers_count']}",
+                   20, SILVER)
+
+              text(d, 107, 255,
+                   f"FORKS {repo['forks_count']}",
+                   18, MUTED, False, True)
+
+              language = repo.get("language") or "Other"
+
+              width = d.textlength(
+                  language, font=font(20, True)
+              )
+
+              text(d, 552-width, 253,
+                   language, 20, WHITE, True)
+
+              save(im, f"project-{i}.png")
+
+          # -------------------------
+          # REPOSITORY LANGUAGES
+          # -------------------------
+
+          top = langs.most_common(6)
+          size = max(sum(langs.values()), 1)
+
+          im, d = panel(1200, 120+len(top)*54)
+          label(d, "05  /  REPOSITORY LANGUAGES")
 
           shades = [
-              "#FFFFFF", "#CBCBCB", "#A0A0A0",
-              "#818181", "#666666", "#505050"
+              "#E6EAF0",
+              "#BEC7D2",
+              "#949FAB",
+              "#737D8A",
+              "#5E6875",
+              "#47505C"
           ]
 
           for i, (language, amount) in enumerate(top):
-              ratio = amount / total
-              y = 105 + i * 60
+              y = 85+i*54
+              ratio = amount/size
 
-              draw.text(
-                  (42, y),
-                  language,
-                  font=font(23, mono=True),
-                  fill=white
+              text(d, 33, y, language,
+                   22, WHITE, False, True)
+
+              d.rounded_rectangle(
+                  (289, y+7, 1039, y+20),
+                  radius=6, fill=DIM
               )
 
-              draw.rectangle(
-                  (300, y + 5, 1030, y + 27),
-                  fill="#242424"
+              end = 289 + max(2, round(750*ratio))
+
+              d.rounded_rectangle(
+                  (289, y+7, end, y+20),
+                  radius=6, fill=shades[i]
               )
 
-              draw.rectangle(
-                  (300, y + 5, 300 + int(730 * ratio), y + 27),
-                  fill=shades[i]
-              )
+              text(d, 1070, y,
+                   f"{ratio:.1%}",
+                   20, SILVER, False, True)
 
-              draw.text(
-                  (1060, y),
-                  f"{ratio:.1%}",
-                  font=font(22, mono=True),
-                  fill=white
-              )
+          save(im, "languages.png")
 
-          draw.line(
-              (25, graph_y, 1175, graph_y),
-              fill=white, width=2
-          )
+          # -------------------------
+          # ACTIVITY
+          # -------------------------
 
-          draw.text(
-              (40, graph_y + 26),
-              "Activity",
-              font=font(36, True),
-              fill=white
-          )
+          im, d = panel(1200, 373)
 
-          draw.text(
-              (42, graph_y + 85),
-              "LAST 26 WEEKS",
-              font=font(17, mono=True),
-              fill=grey
-          )
+          label(d, "06  /  ACTIVITY  /  26 WEEKS")
 
           for x, week in enumerate(weeks[-26:]):
               for day in week["contributionDays"]:
-                  count = day["contributionCount"]
+                  n = day["contributionCount"]
                   row = day["weekday"]
-                  left = 42 + x * 28
-                  top_y = graph_y + 125 + row * 27
+
+                  xx = 32+x*28
+                  yy = 107+row*29
 
                   color = (
-                      "#202020" if count == 0 else
-                      "#606060" if count <= 2 else
-                      "#989898" if count <= 5 else
-                      "#CBCBCB" if count <= 10 else
-                      "#FFFFFF"
+                      "#20262E" if n == 0 else
+                      "#4C5664" if n <= 2 else
+                      "#7B8797" if n <= 5 else
+                      "#B4BECC" if n <= 10 else
+                      "#F1F3F6"
                   )
 
-                  draw.rectangle(
-                      (left, top_y, left + 22, top_y + 22),
-                      fill=color
+                  d.rounded_rectangle(
+                      (xx, yy, xx+22, yy+22),
+                      radius=3, fill=color
                   )
 
-          metrics = [
-              ("CONTRIBUTIONS / 12M", calendar["totalContributions"]),
-              ("BEST STREAK / 12M", f"{best} DAYS"),
-              ("PUBLIC REPOSITORIES", user["public_repos"])
+          d.line((786, 86, 786, 325),
+                 fill=LINE, width=2)
+
+          stats = [
+              ("CURRENT STREAK", f"{current} days"),
+              ("BEST STREAK / 12M", f"{best} days"),
+              ("CONTRIBUTIONS / 12M", total)
           ]
 
-          for i, (label, value) in enumerate(metrics):
-              y = graph_y + 78 + i * 82
+          for i, (title, value) in enumerate(stats):
+              y = 81+i*86
 
-              draw.text(
-                  (825, y),
-                  label,
-                  font=font(17, mono=True),
-                  fill=grey
+              text(d, 828, y, title,
+                   17, MUTED, True, True)
+
+              text(d, 827, y+24, value,
+                   30, WHITE, True)
+
+          save(im, "activity.png")
+
+          # -------------------------
+          # README BUILDER
+          # -------------------------
+
+          def image(name, alt, width="100%"):
+              return (
+                  f'<img src="./assets/{name}" '
+                  f'width="{width}" alt="{alt}">'
               )
 
-              draw.text(
-                  (825, y + 23),
-                  str(value),
-                  font=font(32, True),
-                  fill=white
-              )
+          md = [
+              image("header.png", f"{USER} | GitHub Profile"),
+              "",
+              '<p align="center">',
+              '<a href="https://www.linkedin.com/in/yusuf-bu%C4%9Fra-ayaz-b5266038a">LinkedIn</a>',
+              '&nbsp; / &nbsp;',
+              '<a href="mailto:y.bugrayz33@gmail.com">Email</a>',
+              '</p>',
+              "",
+              image("about.png", "Profile and professional interests"),
+              "",
+              image("education.png",
+                    "Ankara Medipol University | Computer Programming | GPA 3.81"),
+              "",
+          ]
 
-          analytics.save(assets / "analytics.png")
+          for i in (1, 3):
+              md.append(
+                  image(f"course-{i}.png", courses[i-1][1], "49%")
+                  + " "
+                  + image(f"course-{i+1}.png", courses[i][1], "49%")
+              )
+              md.append("")
+
+          md.extend([
+              image("technical.png",
+                    "Systems, infrastructure and networking fundamentals"),
+              "",
+              "#### 04 / Selected Projects",
+              ""
+          ])
+
+          for i in range(0, len(featured), 2):
+              row = []
+
+              for j in range(i, min(i+2, len(featured))):
+                  repo = featured[j]
+
+                  row.append(
+                      f'<a href="{repo["html_url"]}">'
+                      + image(
+                          f"project-{j+1}.png",
+                          repo["name"],
+                          "49%"
+                      )
+                      + '</a>'
+                  )
+
+              md.extend([" ".join(row), ""])
+
+          md.extend([
+              image("languages.png", "Repository language distribution"),
+              "",
+              image("activity.png", "GitHub contribution activity"),
+              "",
+              image("footer.png", "It's only the rain, devils never cry."),
+              ""
+          ])
+
+          Path("README.md").write_text(
+              "\n".join(md),
+              encoding="utf-8"
+          )
+
+          print("Silver Rain v2 generated.")
           PY
 
-      - name: Publish generated assets
+      - name: Publish profile
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          git add README.md
           git add assets/header.png
-          git add assets/analytics.png
+          git add assets/about.png
+          git add assets/education.png
+          git add assets/course-*.png
+          git add assets/technical.png
           git add assets/project-*.png
+          git add assets/languages.png
+          git add assets/activity.png
 
           if ! git diff --cached --quiet; then
-            git commit -m "Update Silver Rain profile"
+            git commit -m "Update Silver Rain v2"
             git push
           fi
