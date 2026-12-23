@@ -817,7 +817,7 @@ function component(
   alt,
   width = "100%"
 ) {
-  return `<img src="./assets/svg/${name}.svg" ` +
+  return `<img src="./assets/svg/${name}.svg?v=${process.env.GITHUB_RUN_ID || Date.now()}" ` +
          `alt="${escapeXML(alt)}" width="${width}">`;
 }
 
