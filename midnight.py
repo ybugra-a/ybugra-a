@@ -4173,6 +4173,1088 @@ print("=" * 60)
 
 
 # ============================================================
+# SILVER RAIN V4.4
+# OBSIDIAN
+# ============================================================
+
+import html
+
+V44_CSS = """
+<style>
+
+.v44-scan {
+    animation: obsidianScan 14s linear infinite;
+}
+
+@keyframes obsidianScan {
+    0% {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+    8% {
+        opacity: .09;
+    }
+    60% {
+        opacity: .04;
+    }
+    100% {
+        transform: translateY(430px);
+        opacity: 0;
+    }
+}
+
+.v44-glitch {
+    animation: obsidianGlitch 17s infinite;
+}
+
+@keyframes obsidianGlitch {
+    0%, 89%, 94%, 100% {
+        transform: translate(0,0);
+    }
+    90% {
+        transform: translate(-4px,1px);
+    }
+    91% {
+        transform: translate(5px,-1px);
+    }
+    92% {
+        transform: translate(-2px,0);
+    }
+}
+
+.v44-glitch-red {
+    animation: obsidianRed 17s infinite;
+    opacity: 0;
+}
+
+@keyframes obsidianRed {
+    0%,89%,94%,100% {
+        opacity: 0;
+    }
+    90% {
+        opacity: .6;
+        transform: translateX(6px);
+    }
+    92% {
+        opacity: .25;
+        transform: translateX(-5px);
+    }
+}
+
+.v44-glitch-blue {
+    animation: obsidianBlue 17s infinite;
+    opacity: 0;
+}
+
+@keyframes obsidianBlue {
+    0%,89%,94%,100% {
+        opacity: 0;
+    }
+    90% {
+        opacity: .65;
+        transform: translateX(-6px);
+    }
+    92% {
+        opacity: .3;
+        transform: translateX(5px);
+    }
+}
+
+.v44-spark {
+    animation: obsidianSpark 7s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+@keyframes obsidianSpark {
+    0%,70%,100% {
+        opacity: 0;
+        transform: scale(.2);
+    }
+    78% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+    88% {
+        opacity: .2;
+        transform: scale(.6);
+    }
+}
+
+.v44-signal {
+    animation: signalPulse 4s ease-in-out infinite;
+}
+
+@keyframes signalPulse {
+    0%,100% {
+        opacity: .1;
+    }
+    50% {
+        opacity: .85;
+    }
+}
+
+.v44-raven {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: ravenIdle 13s ease-in-out infinite;
+}
+
+@keyframes ravenIdle {
+    0%,65%,100% {
+        transform: rotate(0deg);
+    }
+    70% {
+        transform: rotate(7deg);
+    }
+    76% {
+        transform: rotate(-5deg);
+    }
+    83% {
+        transform: rotate(0deg);
+    }
+}
+
+.v44-wing {
+    transform-box: fill-box;
+    transform-origin: right center;
+    animation: wingMove 16s ease-in-out infinite;
+}
+
+@keyframes wingMove {
+    0%,77%,89%,100% {
+        transform: rotate(0deg);
+    }
+    80%,85% {
+        transform: rotate(22deg);
+    }
+    82%,87% {
+        transform: rotate(-9deg);
+    }
+}
+
+.v44-haze {
+    animation: hazeMove 70s ease-in-out infinite;
+}
+
+@keyframes hazeMove {
+    0%,100% {
+        transform: translateX(-80px);
+        opacity: .04;
+    }
+    50% {
+        transform: translateX(100px);
+        opacity: .15;
+    }
+}
+
+.v44-link {
+    animation: linkLight 8s ease-in-out infinite;
+}
+
+@keyframes linkLight {
+    0%,100% {
+        opacity: .4;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.v44-petal {
+    animation: crimsonFall 12s linear infinite;
+}
+
+@keyframes crimsonFall {
+    0% {
+        opacity: 0;
+        transform: translate(0,0);
+    }
+    15% {
+        opacity: .9;
+    }
+    55% {
+        transform: translate(-18px,40px);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-45px,95px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+    }
+
+    .v44-glitch-red,
+    .v44-glitch-blue,
+    .v44-scan,
+    .v44-petal {
+        display: none;
+    }
+}
+
+</style>
+"""
+
+
+# ============================================================
+# PIXEL TYPOGRAPHY
+# ============================================================
+
+PIXEL_FONT = {
+    "@": [
+        "0111110",
+        "1100011",
+        "1001101",
+        "1010101",
+        "1011111",
+        "1000000",
+        "0111110"
+    ],
+
+    "y": [
+        "1100011",
+        "1100011",
+        "1100011",
+        "0111111",
+        "0000011",
+        "1100011",
+        "0111110"
+    ],
+
+    "b": [
+        "1100000",
+        "1100000",
+        "1111110",
+        "1100011",
+        "1100011",
+        "1100011",
+        "1111110"
+    ],
+
+    "u": [
+        "0000000",
+        "1100011",
+        "1100011",
+        "1100011",
+        "1100011",
+        "1100011",
+        "0111111"
+    ],
+
+    "g": [
+        "0111111",
+        "1100011",
+        "1100011",
+        "0111111",
+        "0000011",
+        "1100011",
+        "0111110"
+    ],
+
+    "r": [
+        "0000000",
+        "1111110",
+        "1100011",
+        "1100000",
+        "1100000",
+        "1100000",
+        "1100000"
+    ],
+
+    "a": [
+        "0000000",
+        "0111110",
+        "0000011",
+        "0111111",
+        "1100011",
+        "1100011",
+        "0111111"
+    ],
+
+    "-": [
+        "00000",
+        "00000",
+        "00000",
+        "11111",
+        "11111",
+        "00000",
+        "00000"
+    ]
+}
+
+
+def pixel_lettering(
+    value,
+    x,
+    y,
+    scale,
+    color
+):
+    paths = []
+
+    cursor = 0
+
+    for ch in value:
+        glyph = PIXEL_FONT.get(ch)
+
+        if glyph is None:
+            cursor += 5
+            continue
+
+        for row_index, row in enumerate(glyph):
+            for col_index, bit in enumerate(row):
+                if bit == "1":
+                    px = cursor + col_index
+
+                    paths.append(
+                        f"M{px} {row_index}h1v1h-1Z"
+                    )
+
+        cursor += len(glyph[0]) + 1
+
+    return (
+        f'<g transform="translate({x} {y}) '
+        f'scale({scale})" '
+        'shape-rendering="crispEdges">'
+        f'<path d="{"".join(paths)}" '
+        f'fill="{color}"/>'
+        '</g>'
+    )
+
+
+# ============================================================
+# CRT TEXTURE
+# ============================================================
+
+def crt_texture(width, height, number):
+    return f"""
+    <defs>
+        <pattern
+            id="obsidianCRT{number}"
+            width="4"
+            height="4"
+            patternUnits="userSpaceOnUse">
+
+            <rect
+                x="0" y="0"
+                width="4" height="1"
+                fill="#020308"
+                opacity=".13"
+            />
+
+        </pattern>
+    </defs>
+
+    <rect
+        x="8" y="8"
+        width="{width-16}"
+        height="{height-16}"
+        fill="url(#obsidianCRT{number})"
+        pointer-events="none"
+    />
+    """
+
+
+for index, file in enumerate(
+    sorted(ROOT.glob("*.svg"))
+):
+    if file.stem in ["linkedin", "email"]:
+        continue
+
+    svg = file.read_text(encoding="utf-8")
+
+    dimensions = re.search(
+        r'viewBox="0 0 ([\d.]+) ([\d.]+)"',
+        svg
+    )
+
+    if not dimensions:
+        continue
+
+    w = float(dimensions.group(1))
+    h = float(dimensions.group(2))
+
+    svg = append(svg, V44_CSS)
+
+    if file.stem != "footer":
+        svg = append(
+            svg,
+            crt_texture(w, h, index)
+        )
+
+    write(file.stem, svg)
+
+
+# ============================================================
+# HERO TYPOGRAPHY REMASTER
+# ============================================================
+
+hero = read("hero")
+
+# Remove previous username text layers
+
+hero = re.sub(
+    r'<text\b[^>]*>\s*@ybugra-a\s*</text>',
+    "",
+    hero,
+    flags=re.DOTALL
+)
+
+username = "@ybugra-a"
+
+username_art = (
+    '<g class="v44-glitch-red">'
+    + pixel_lettering(
+        username, 380, 54, 6, "#D52B4D"
+    )
+    + '</g>'
+
+    + '<g class="v44-glitch-blue">'
+    + pixel_lettering(
+        username, 380, 54, 6, "#507ED0"
+    )
+    + '</g>'
+
+    + '<g class="v44-glitch">'
+    + pixel_lettering(
+        username, 380, 58, 6, "#293652"
+    )
+    + pixel_lettering(
+        username, 380, 54, 6, "#E8EAF0"
+    )
+    + '</g>'
+)
+
+hero = append(hero, username_art)
+
+hero = append(
+    hero,
+    """
+    <svg x="24" y="24" width="300" height="300">
+        <rect
+            x="0" y="0"
+            width="300" height="8"
+            fill="#A7BBDC"
+            class="v44-scan"
+            opacity="0"
+        />
+    </svg>
+    """
+)
+
+write("hero", hero)
+
+
+# ============================================================
+# HIGANBANA REMASTER
+# ============================================================
+
+def higanbana_v44():
+    rng = random.Random(4413)
+
+    im, d = canvas(112, 88)
+
+    reds = [
+        "#4A0D20",
+        "#73152A",
+        "#981A34",
+        "#BC2541",
+        "#DC3851",
+        "#FF6375"
+    ]
+
+    # Curved stem
+
+    d.line(
+        [(56,87), (55,72), (54,61),
+         (55,51), (56,44)],
+        fill="#31413B",
+        width=3
+    )
+
+    d.line(
+        [(55,87), (54,71), (53,62),
+         (54,50), (55,44)],
+        fill="#52695B",
+        width=1
+    )
+
+    # Individual flower clusters
+
+    clusters = [
+        (38,36),
+        (55,27),
+        (72,36),
+        (48,45),
+        (65,44)
+    ]
+
+    for cx, cy in clusters:
+        d.line(
+            [(56,56), (cx,cy)],
+            fill="#3A5146",
+            width=1
+        )
+
+    for ci, (cx, cy) in enumerate(clusters):
+
+        for i in range(6):
+            angle = math.tau*i/6 + ci*.65
+
+            points = []
+
+            for j in range(22):
+                t = j/21
+
+                radius = 3 + 15*t
+
+                a = (
+                    angle
+                    + 1.8*t
+                    - .45*math.sin(t*math.pi)
+                )
+
+                px = (
+                    cx
+                    + math.cos(a)*radius
+                )
+
+                py = (
+                    cy
+                    + math.sin(a)*radius*.8
+                    - 7*t
+                )
+
+                points.append(
+                    (round(px),round(py))
+                )
+
+            d.line(
+                points,
+                fill=reds[1+i%3],
+                width=3
+            )
+
+            d.line(
+                points[5:],
+                fill=reds[3+i%2],
+                width=1
+            )
+
+        # Fine outward stamens
+
+        for i in range(10):
+            a = math.tau*i/10 + ci*.3
+
+            reach = rng.randint(19,30)
+
+            points = []
+
+            for j in range(24):
+                t = j/23
+
+                px = (
+                    cx
+                    + math.cos(a)*reach*t
+                    + math.sin(a)*4*t*t
+                )
+
+                py = (
+                    cy
+                    + math.sin(a)*reach*t*.7
+                    - math.sin(math.pi*t)*9
+                )
+
+                points.append(
+                    (round(px),round(py))
+                )
+
+            d.line(
+                points,
+                fill=reds[2+i%3],
+                width=1
+            )
+
+            d.point(
+                points[-1],
+                fill=reds[5]
+            )
+
+        d.ellipse(
+            (cx-2, cy-2, cx+2, cy+2),
+            fill="#981A34"
+        )
+
+        d.point(
+            (cx,cy),
+            fill="#FF7983"
+        )
+
+    return pixel_svg(im, 1.85)
+
+
+hero = read("hero")
+
+new_flower = f"""
+<g transform="translate(944 8)">
+    <g class="flower">
+        {higanbana_v44()}
+    </g>
+</g>
+"""
+
+hero, amount = re.subn(
+    r'<g transform="translate\(950 7\)">'
+    r'.*?</g>\s*</g>\s*</g>',
+    lambda match: new_flower,
+    hero,
+    count=1,
+    flags=re.DOTALL
+)
+
+if amount != 1:
+    print("Higanbana replacement skipped")
+
+rng = random.Random(444)
+
+petals = []
+
+for i in range(7):
+    px = rng.randint(987,1120)
+    py = rng.randint(36,76)
+
+    petals.append(
+        f'<g transform="translate({px} {py})">'
+        f'<path d="M0 0h4v2h-2v2h-3Z" '
+        'fill="#BC2541" '
+        'class="v44-petal" '
+        f'style="animation-delay:-{i*1.6}s"/>'
+        '</g>'
+    )
+
+hero = append(hero, "".join(petals))
+
+write("hero", hero)
+
+
+# ============================================================
+# Y2K CONTACT BUTTONS
+# ============================================================
+
+def social_button(name, title, icon):
+    svg = f"""
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="234" height="52"
+         viewBox="0 0 234 52">
+
+        <title>{title}</title>
+
+        {V44_CSS}
+
+        <path
+            d="M1 1H221L233 13V51H13L1 39Z"
+            fill="#060912"
+            stroke="#34496B"
+            stroke-width="2"
+        />
+
+        <path
+            d="M10 17V9H32
+               M202 43H224V34"
+            stroke="#A7BBDC"
+            stroke-width="1.5"
+            fill="none"
+            class="v44-link"
+        />
+
+        {icon}
+
+        <text
+            x="65" y="33"
+            font-family="monospace"
+            font-weight="bold"
+            font-size="18"
+            letter-spacing="2"
+            fill="#D7E1F2">
+            {title}
+        </text>
+
+    </svg>
+    """
+
+    write(name, svg.strip())
+
+
+social_button(
+    "linkedin",
+    "LINKEDIN",
+    """
+    <g fill="#A7BBDC"
+       shape-rendering="crispEdges">
+
+        <rect x="23" y="16"
+              width="5" height="5"/>
+
+        <rect x="23" y="24"
+              width="5" height="14"/>
+
+        <path d="M32 24H37V26
+                 H39V24H46V26
+                 H49V38H44V29
+                 H37V38H32Z"/>
+
+    </g>
+    """
+)
+
+social_button(
+    "email",
+    "E-MAIL",
+    """
+    <g stroke="#A7BBDC"
+       stroke-width="2"
+       fill="none">
+
+        <rect x="21" y="17"
+              width="29" height="20"/>
+
+        <path d="M21 17L35 28L50 17
+                 M21 37L31 25
+                 M50 37L40 25"/>
+
+    </g>
+    """
+)
+
+
+# ============================================================
+# REPLACE CONTACT LINKS IN README
+# ============================================================
+
+readme_file = Path("README.md")
+
+v44_readme = readme_file.read_text(
+    encoding="utf-8"
+)
+
+buttons = """<p align="center">
+<a href="https://www.linkedin.com/in/yusuf-bu%C4%9Fra-ayaz-b5266038a"><img src="./assets/svg/linkedin.svg" width="145" alt="LinkedIn"></a>
+&nbsp;&nbsp;
+<a href="mailto:y.bugrayz33@gmail.com"><img src="./assets/svg/email.svg" width="145" alt="Email"></a>
+</p>"""
+
+v44_readme = re.sub(
+    r'<p align="center">.*?</p>',
+    lambda match: buttons,
+    v44_readme,
+    count=1,
+    flags=re.DOTALL
+)
+
+readme_file.write_text(
+    v44_readme,
+    encoding="utf-8"
+)
+
+
+# ============================================================
+# GOLDEN HALO — STAR BURST
+# ============================================================
+
+activity = read("activity")
+
+gold_sparks = []
+
+rng = random.Random(4444)
+
+for i in range(11):
+    x = rng.randint(1008,1154)
+    y = rng.randint(24,80)
+
+    gold_sparks.append(
+        f'<g transform="translate({x} {y})">'
+        '<path d="M0 -5L1 -1L5 0'
+        'L1 1L0 5L-1 1L-5 0L-1 -1Z" '
+        'fill="#FFE4A1" '
+        'class="v44-spark" '
+        f'style="animation-delay:-{i*.63}s"/>'
+        '</g>'
+    )
+
+write(
+    "activity",
+    append(activity, "".join(gold_sparks))
+)
+
+
+# ============================================================
+# NETWORK — SIGNAL RESPONSE
+# ============================================================
+
+technical = read("technical")
+
+signal_fx = []
+
+for i, (x,y) in enumerate([
+    (1024,73),
+    (954,141),
+    (1094,141),
+    (1094,211)
+]):
+    signal_fx.append(
+        f'<circle cx="{x}" cy="{y}" '
+        'r="2.6" '
+        'fill="#95C8FF" '
+        'class="v44-signal" '
+        f'style="animation-delay:-{i*.8}s"/>'
+    )
+
+write(
+    "technical",
+    append(technical, "".join(signal_fx))
+)
+
+
+# ============================================================
+# LANGUAGE BARS — SIGNAL LIGHTS
+# ============================================================
+
+languages = read("languages")
+
+lights = []
+
+for index, match in enumerate(
+    re.finditer(
+        r'<rect\s+x="300"\s+y="([\d.]+)"'
+        r'\s+width="([\d.]+)"\s+height="16"'
+        r'[^>]*class="bar"',
+        languages
+    )
+):
+    y = float(match.group(1))
+    width = float(match.group(2))
+
+    if width < 9:
+        continue
+
+    lights.append(
+        f'<rect x="{300+width-5}" '
+        f'y="{y}" width="4" height="16" '
+        'fill="#E8EAF0" '
+        'class="v44-signal" '
+        f'style="animation-delay:-{index*.5}s"/>'
+    )
+
+write(
+    "languages",
+    append(languages, "".join(lights))
+)
+
+
+# ============================================================
+# MIDNIGHT CITY — RAVEN
+# ============================================================
+
+footer = read("footer")
+
+raven = """
+<g transform="translate(166 124)">
+
+    <g class="v44-raven"
+       shape-rendering="crispEdges">
+
+        <path
+            d="M1 18H5V14H8V10H14V6
+               H20V8H24V12H22V16
+               H18V21H12V23H6V21H1Z"
+            fill="#020308"
+        />
+
+        <path
+            d="M22 9H27V11H22Z"
+            fill="#172034"
+        />
+
+        <path
+            d="M12 12H7V15H2V19H9V17H14Z"
+            fill="#10192B"
+            class="v44-wing"
+        />
+
+        <rect
+            x="19" y="8"
+            width="2" height="2"
+            fill="#A51D38"
+            class="v44-signal"
+        />
+
+        <path
+            d="M10 21V26M15 21V26"
+            stroke="#020308"
+            stroke-width="2"
+        />
+
+    </g>
+
+</g>
+"""
+
+
+# ============================================================
+# Y2K CITY ATMOSPHERE
+# ============================================================
+
+city_fx = """
+<defs>
+
+    <radialGradient id="obsidianNeon">
+
+        <stop
+            offset="0%"
+            stop-color="#A51D38"
+            stop-opacity=".30"
+        />
+
+        <stop
+            offset="100%"
+            stop-color="#A51D38"
+            stop-opacity="0"
+        />
+
+    </radialGradient>
+
+</defs>
+
+<ellipse
+    cx="294" cy="264"
+    rx="34" ry="59"
+    fill="url(#obsidianNeon)"
+    class="v44-signal"
+/>
+
+<ellipse
+    cx="351" cy="232"
+    rx="34" ry="55"
+    fill="url(#obsidianNeon)"
+    class="v44-signal"
+    style="animation-delay:-2s"
+/>
+
+<g class="v44-haze">
+
+    <path
+        d="M-120 267
+           Q120 242 360 263
+           T800 260
+           T1350 252
+           V284H-120Z"
+        fill="#789AC8"
+    />
+
+    <path
+        d="M-120 313
+           Q180 290 470 315
+           T930 305
+           T1350 319
+           V337H-120Z"
+        fill="#344C76"
+    />
+
+</g>
+"""
+
+# Distant building lights
+
+distant_lights = []
+
+rng = random.Random(441)
+
+for i in range(26):
+    x = rng.randint(25,1170)
+    y = rng.randint(175,280)
+
+    color = rng.choice([
+        "#5275A3",
+        "#789AC8",
+        "#A7BBDC"
+    ])
+
+    distant_lights.append(
+        f'<rect x="{x}" y="{y}" '
+        'width="2" height="2" '
+        f'fill="{color}" '
+        'class="v44-signal" '
+        f'style="animation-delay:-{rng.uniform(0,4):.2f}s;'
+        f'animation-duration:{rng.uniform(7,22):.2f}s"/>'
+    )
+
+city_fx += "".join(distant_lights)
+
+# Insert before the rain so the rain remains in front.
+
+if "<!-- Rain layers -->" in footer:
+    footer = footer.replace(
+        "<!-- Rain layers -->",
+        raven
+        + city_fx
+        + "\n<!-- Rain layers -->",
+        1
+    )
+else:
+    footer = append(
+        footer,
+        raven + city_fx
+    )
+
+write("footer", footer)
+
+
+# ============================================================
+# OBSIDIAN VALIDATION
+# ============================================================
+
+required_v44 = [
+    "hero",
+    "profile",
+    "education",
+    "technical",
+    "languages",
+    "activity",
+    "footer",
+    "linkedin",
+    "email"
+]
+
+for component in required_v44:
+    filename = ROOT / f"{component}.svg"
+
+    if not filename.exists():
+        raise FileNotFoundError(filename)
+
+    ET.parse(filename)
+
+    print(
+        f"[OBSIDIAN] {filename.name} "
+        f"{filename.stat().st_size / 1024:.1f} KB"
+    )
+
+assert "v44-glitch" in read("hero")
+assert "v44-raven" in read("footer")
+assert "linkedin.svg" in readme_file.read_text(
+    encoding="utf-8"
+)
+
+print("=" * 55)
+print("SILVER RAIN V4.4")
+print("OBSIDIAN")
+print("Typography and atmosphere layer generated.")
+print("=" * 55)
+
+
+# ============================================================
 # SILVER RAIN — CONTENT BASED CACHE BUSTING
 # ============================================================
 
