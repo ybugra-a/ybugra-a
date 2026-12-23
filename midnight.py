@@ -3029,3 +3029,1144 @@ print("SILVER RAIN V4.2")
 print("GILDED MIDNIGHT")
 print("Generation completed.")
 print("=" * 55)
+
+
+# ============================================================
+# SILVER RAIN V4.3 — NOCTURNE
+# ============================================================
+
+V43_CSS = """
+<style>
+
+.v43-breathe {
+    animation: v43Breathe 5s ease-in-out infinite;
+}
+
+@keyframes v43Breathe {
+    0%,100% { opacity: .15; }
+    50% { opacity: .85; }
+}
+
+.v43-dust {
+    opacity: 0;
+    animation: v43Dust 9s ease-in-out infinite;
+}
+
+@keyframes v43Dust {
+    0% {
+        opacity: 0;
+        transform: translate(0,0);
+    }
+
+    30% {
+        opacity: .65;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-14px,-32px);
+    }
+}
+
+.v43-shine {
+    opacity: 0;
+    animation: v43Shine 9s ease-in-out infinite;
+}
+
+@keyframes v43Shine {
+    0%,65% {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+
+    70% {
+        opacity: .85;
+    }
+
+    83% {
+        opacity: .1;
+        transform: translateX(180px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(180px);
+    }
+}
+
+.v43-led {
+    animation: v43Led 2.8s steps(1) infinite;
+}
+
+@keyframes v43Led {
+    0%,12%,28%,55%,100% {
+        opacity: .22;
+    }
+
+    8%,18%,42%,76% {
+        opacity: 1;
+    }
+}
+
+.v43-star {
+    animation: v43Star 6s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+@keyframes v43Star {
+    0%,100% {
+        opacity: .15;
+        transform: scale(.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+}
+
+.v43-orbit {
+    animation: v43Orbit 20s linear infinite;
+}
+
+@keyframes v43Orbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.v43-fog {
+    animation: v43Fog 48s ease-in-out infinite;
+}
+
+@keyframes v43Fog {
+    0%,100% {
+        opacity: .06;
+        transform: translateX(-65px);
+    }
+
+    50% {
+        opacity: .18;
+        transform: translateX(70px);
+    }
+}
+
+.v43-neon {
+    animation: v43Neon 12s steps(1) infinite;
+}
+
+@keyframes v43Neon {
+    0%, 75%, 84%, 100% {
+        opacity: .85;
+    }
+
+    77%, 81% {
+        opacity: .15;
+    }
+
+    79% {
+        opacity: 1;
+    }
+}
+
+.v43-segment {
+    animation: v43Segment 7s ease-in-out infinite;
+}
+
+@keyframes v43Segment {
+    0%,100% { opacity: .1; }
+    50% { opacity: .65; }
+}
+
+.v43-splash {
+    opacity: 0;
+    animation: v43Splash 3s ease-out infinite;
+}
+
+@keyframes v43Splash {
+    0%,70% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+
+    75% {
+        opacity: .6;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+    }
+
+    .v43-dust, .v43-shine,
+    .v43-splash, .v43-packet {
+        display: none;
+    }
+}
+
+</style>
+"""
+
+
+# ============================================================
+# UNIVERSAL PARTICLE SYSTEM
+# ============================================================
+
+def nocturne_particles(
+    x,
+    y,
+    width,
+    height,
+    color,
+    count=10,
+    seed=86
+):
+    rng = random.Random(seed)
+
+    result = []
+
+    for i in range(count):
+        px = rng.randint(x, x + width)
+        py = rng.randint(y, y + height)
+
+        size = rng.choice([1, 2, 2, 3])
+
+        duration = rng.uniform(5, 12)
+        delay = rng.uniform(0, 10)
+
+        result.append(
+            f'<rect x="{px}" y="{py}" '
+            f'width="{size}" height="{size}" '
+            f'fill="{color}" '
+            'class="v43-dust" '
+            f'style="animation-duration:{duration:.2f}s;'
+            f'animation-delay:-{delay:.2f}s"/>'
+        )
+
+    return "".join(result)
+
+
+for file in sorted(ROOT.glob("*.svg")):
+    svg = file.read_text(encoding="utf-8")
+
+    svg = append(svg, V43_CSS)
+
+    write(file.stem, svg)
+
+
+# ============================================================
+# HERO PARTICLES
+# ============================================================
+
+hero = read("hero")
+
+hero = append(
+    hero,
+    nocturne_particles(
+        970, 55, 180, 105,
+        "#CB2B44",
+        count=20,
+        seed=13
+    )
+)
+
+write("hero", hero)
+
+
+# ============================================================
+# PROFILE — CRIMSON REAPER
+# ============================================================
+
+profile = read("profile")
+
+profile_fx = """
+<defs>
+
+    <radialGradient id="v43ReaperGlow">
+
+        <stop
+            offset="0%"
+            stop-color="#FF345A"
+            stop-opacity=".5"
+        />
+
+        <stop
+            offset="45%"
+            stop-color="#A51D38"
+            stop-opacity=".25"
+        />
+
+        <stop
+            offset="100%"
+            stop-color="#A51D38"
+            stop-opacity="0"
+        />
+
+    </radialGradient>
+
+    <clipPath id="v43Blade">
+
+        <path d="
+            M1102 67
+            L1078 59
+            L1050 57
+            L1022 67
+            L998 85
+            L984 109
+            L978 129
+            L1000 107
+            L1026 93
+            L1058 87
+            L1082 89
+            L1108 97
+            L1128 83
+            L1126 67
+            Z
+        "/>
+
+    </clipPath>
+
+    <linearGradient id="v43Metal">
+
+        <stop offset="0%"
+              stop-color="#FFFFFF"
+              stop-opacity="0"/>
+
+        <stop offset="50%"
+              stop-color="#FFFFFF"
+              stop-opacity=".85"/>
+
+        <stop offset="100%"
+              stop-color="#FFFFFF"
+              stop-opacity="0"/>
+
+    </linearGradient>
+
+</defs>
+
+<circle
+    cx="1109"
+    cy="80"
+    r="42"
+    fill="url(#v43ReaperGlow)"
+    class="v43-breathe"
+/>
+
+<g clip-path="url(#v43Blade)">
+
+    <path
+        d="M970 30H996L1040 152H1014Z"
+        fill="url(#v43Metal)"
+        class="v43-shine"
+    />
+
+</g>
+
+<circle
+    cx="1109"
+    cy="80"
+    r="3"
+    fill="#FF5876"
+    class="v43-breathe"
+/>
+
+"""
+
+profile_fx += nocturne_particles(
+    1030, 85, 120, 85,
+    "#A51D38",
+    count=13,
+    seed=13
+)
+
+write(
+    "profile",
+    append(profile, profile_fx)
+)
+
+
+# ============================================================
+# THE FOOL — ORBITING STARS
+# ============================================================
+
+education = read("education")
+
+tarot_stars = []
+
+for i in range(7):
+    angle = math.tau * i / 7
+
+    x = round(math.cos(angle) * 57, 2)
+    y = round(math.sin(angle) * 57, 2)
+
+    tarot_stars.append(
+        f'<g transform="translate({x} {y})">'
+        '<path d="M0 -4L1 -1L4 0L1 1'
+        'L0 4L-1 1L-4 0L-1 -1Z" '
+        'fill="#FFE4A1" '
+        'class="v43-star" '
+        f'style="animation-delay:-{i*.7}s"/>'
+        '</g>'
+    )
+
+tarot_orbit = (
+    '<g transform="translate(1129 112)">'
+    '<g class="v43-orbit">'
+    + "".join(tarot_stars)
+    + '</g></g>'
+)
+
+write(
+    "education",
+    append(education, tarot_orbit)
+)
+
+
+# ============================================================
+# COURSEWORK AND PROJECT ATMOSPHERE
+# ============================================================
+
+card_effects = {
+    "course-1": "#CB2B44",
+    "course-2": "#78A5DC",
+    "course-3": "#A7BBDC",
+    "course-4": "#B6C9E1",
+    "project-1": "#8FCAB8",
+    "project-2": "#A7BBDC",
+    "project-3": "#8795AD",
+    "project-4": "#A7BBDC"
+}
+
+for index, (name, color) in enumerate(
+    card_effects.items()
+):
+    if not (ROOT / f"{name}.svg").exists():
+        continue
+
+    svg = read(name)
+
+    particles = nocturne_particles(
+        505, 35, 65, 42,
+        color,
+        count=6,
+        seed=index + 91
+    )
+
+    write(
+        name,
+        append(svg, particles)
+    )
+
+
+# ============================================================
+# ACTIVITY — GOLDEN HALO PARTICLES
+# ============================================================
+
+activity = read("activity")
+
+halo_dust = nocturne_particles(
+    1000, 44, 162, 58,
+    "#FFE4A1",
+    count=18,
+    seed=4
+)
+
+write(
+    "activity",
+    append(activity, halo_dust)
+)
+
+
+# ============================================================
+# NETWORK TOPOLOGY
+# ============================================================
+
+def network_device(kind, x, y):
+    parts = [
+        f'<g transform="translate({x} {y})">'
+    ]
+
+    if kind == "router":
+        parts.append("""
+        <rect
+            x="-24" y="-12"
+            width="48" height="24"
+            rx="3"
+            fill="#101E36"
+            stroke="#A7BBDC"
+        />
+
+        <path
+            d="M-13 0H13
+               M-8 -5L-13 0L-8 5
+               M8 -5L13 0L8 5"
+            fill="none"
+            stroke="#A7BBDC"
+            stroke-width="2"
+        />
+
+        <rect
+            x="16" y="-6"
+            width="3" height="3"
+            fill="#85D6B4"
+            class="v43-led"
+        />
+        """)
+
+    elif kind == "switch":
+        parts.append("""
+        <rect
+            x="-24" y="-9"
+            width="48" height="18"
+            rx="2"
+            fill="#132440"
+            stroke="#7995B8"
+        />
+        """)
+
+        for i in range(6):
+            px = -19 + i*7
+
+            parts.append(
+                f'<rect x="{px}" y="-2" '
+                'width="5" height="6" '
+                'fill="#030610"/>'
+            )
+
+            parts.append(
+                f'<rect x="{px+1}" y="-6" '
+                'width="2" height="2" '
+                'fill="#85D6B4" '
+                'class="v43-led" '
+                f'style="animation-delay:-{i*.37}s"/>'
+            )
+
+    elif kind == "client":
+        parts.append("""
+        <rect
+            x="-15" y="-13"
+            width="30" height="21"
+            rx="2"
+            fill="#0B172B"
+            stroke="#A7BBDC"
+        />
+
+        <rect
+            x="-12" y="-10"
+            width="24" height="15"
+            fill="#203A5B"
+        />
+
+        <path
+            d="M-5 -5L-2 -2L-5 1M0 1H6"
+            stroke="#A7BBDC"
+            stroke-width="1.5"
+            fill="none"
+        />
+
+        <path
+            d="M0 8V13M-8 13H8"
+            stroke="#A7BBDC"
+            stroke-width="2"
+        />
+        """)
+
+    elif kind == "server":
+        for i in range(3):
+            py = -17 + i*11
+
+            parts.append(
+                f'<rect x="-17" y="{py}" '
+                'width="34" height="9" '
+                'fill="#0B172B" '
+                'stroke="#A7BBDC"/>'
+            )
+
+            parts.append(
+                f'<rect x="8" y="{py+3}" '
+                'width="4" height="3" '
+                'fill="#85D6B4" '
+                'class="v43-led" '
+                f'style="animation-delay:-{i*.6}s"/>'
+            )
+
+    parts.append("</g>")
+
+    return "".join(parts)
+
+
+def network_topology():
+    result = []
+
+    result.append("""
+    <defs>
+        <pattern
+            id="v43Grid"
+            width="14" height="14"
+            patternUnits="userSpaceOnUse">
+
+            <circle
+                cx="1" cy="1"
+                r=".9"
+                fill="#33496D"
+            />
+
+        </pattern>
+    </defs>
+
+    <rect
+        x="880" y="51"
+        width="292" height="198"
+        fill="url(#v43Grid)"
+        opacity=".45"
+    />
+    """)
+
+    connections = [
+        "M1024 85V108H954V132",
+        "M1024 85V108H1094V132",
+        "M954 150V172H921V198",
+        "M954 150V172H987V198",
+        "M1094 150V194"
+    ]
+
+    for i, route in enumerate(connections):
+        result.append(
+            f'<path d="{route}" '
+            'stroke="#405E83" '
+            'stroke-width="1.8" '
+            'fill="none"/>'
+        )
+
+        result.append(
+            '<rect x="-2" y="-2" '
+            'width="5" height="5" '
+            'fill="#B8D5FF" '
+            'class="v43-packet">'
+            f'<animateMotion path="{route}" '
+            f'dur="{3.1+i*.32}s" '
+            f'begin="-{i*.8}s" '
+            'repeatCount="indefinite"/>'
+            '</rect>'
+        )
+
+    result.append(
+        network_device("router", 1024, 73)
+    )
+
+    result.append(
+        network_device("switch", 954, 141)
+    )
+
+    result.append(
+        network_device("switch", 1094, 141)
+    )
+
+    result.append(
+        network_device("client", 921, 211)
+    )
+
+    result.append(
+        network_device("client", 987, 211)
+    )
+
+    result.append(
+        network_device("server", 1094, 211)
+    )
+
+    result.append("""
+    <text x="901" y="244"
+          style="font-size:12px;
+                 font-family:monospace;
+                 fill:#627DA3">
+        LAN
+    </text>
+
+    <text x="1069" y="244"
+          style="font-size:12px;
+                 font-family:monospace;
+                 fill:#627DA3">
+        SERVER
+    </text>
+    """)
+
+    return "".join(result)
+
+
+technical = read("technical")
+
+# Remove the previous switch icon
+
+technical = re.sub(
+    r'<g transform="translate\(1116 10\)">.*'
+    r'(?=</svg>)',
+    "",
+    technical,
+    count=1,
+    flags=re.DOTALL
+)
+
+# Prevent long text from overlapping the topology
+
+technical = re.sub(
+    r'(<text\s+x="30"\s+y="(?:143|187|231)"'
+    r'\s+font-size=")[\d.]+(")',
+    r'\g<1>21\2',
+    technical
+)
+
+technical = append(
+    technical,
+    V43_CSS + network_topology()
+)
+
+write("technical", technical)
+
+
+# ============================================================
+# SEGMENTED LANGUAGE BARS
+# ============================================================
+
+languages = read("languages")
+
+segments = []
+
+for match in re.finditer(
+    r'<rect\s+x="300"\s+y="([\d.]+)"'
+    r'\s+width="720"\s+height="16"',
+    languages
+):
+    y = float(match.group(1))
+
+    for i in range(1, 40):
+        x = 300 + i*18
+
+        segments.append(
+            f'<rect x="{x}" y="{y}" '
+            'width="3" height="17" '
+            'fill="#060912"/>'
+        )
+
+write(
+    "languages",
+    append(languages, "".join(segments))
+)
+
+
+# ============================================================
+# NOCTURNE CITY
+# CCG HEADQUARTERS
+# ============================================================
+
+def ccg_tower():
+    im, d = canvas(90, 175)
+
+    # Main structure
+
+    d.polygon(
+        [
+            (13, 174),
+            (13, 43),
+            (23, 43),
+            (23, 24),
+            (34, 24),
+            (34, 12),
+            (56, 12),
+            (56, 24),
+            (67, 24),
+            (67, 43),
+            (77, 43),
+            (77, 174)
+        ],
+        fill="#080F20",
+        outline="#243658"
+    )
+
+    # Central tower
+
+    d.rectangle(
+        (31, 24, 59, 174),
+        fill="#101C31"
+    )
+
+    d.rectangle(
+        (37, 13, 53, 174),
+        fill="#0B1427"
+    )
+
+    # Facade
+
+    for x in [15, 21, 29, 36, 53, 60, 68, 74]:
+        d.line(
+            (x, 45, x, 174),
+            fill="#293B58"
+        )
+
+    rng = random.Random(13)
+
+    for y in range(48, 170, 6):
+        for x in range(17, 74, 6):
+            color = rng.choice([
+                "#162747",
+                "#1C2F50",
+                "#273F60",
+                "#57739A",
+                "#101D35"
+            ])
+
+            d.rectangle(
+                (x, y, x+2, y+2),
+                fill=color
+            )
+
+    # Vertical antennae
+
+    d.line(
+        (39, 12, 39, 0),
+        fill="#425A7D"
+    )
+
+    d.line(
+        (51, 12, 51, 4),
+        fill="#425A7D"
+    )
+
+    # Entrance
+
+    d.rectangle(
+        (36, 146, 54, 174),
+        fill="#172844"
+    )
+
+    d.rectangle(
+        (41, 150, 49, 174),
+        fill="#536B90"
+    )
+
+    return pixel_svg(im, scale=1.2)
+
+
+footer = read("footer")
+
+nocturne_city = f"""
+<defs>
+
+    <radialGradient id="v43MoonGlow">
+
+        <stop offset="0%"
+              stop-color="#A51D38"
+              stop-opacity=".35"/>
+
+        <stop offset="100%"
+              stop-color="#A51D38"
+              stop-opacity="0"/>
+
+    </radialGradient>
+
+    <linearGradient
+        id="v43NightSky"
+        x1="0" y1="0"
+        x2="0" y2="1">
+
+        <stop offset="0%"
+              stop-color="#030612"/>
+
+        <stop offset="100%"
+              stop-color="#0D162B"/>
+
+    </linearGradient>
+
+</defs>
+
+<!-- Cover previous moon -->
+
+<ellipse
+    cx="846" cy="62"
+    rx="58" ry="57"
+    fill="url(#v43NightSky)"
+/>
+
+<!-- Crimson crescent -->
+
+<circle
+    cx="846" cy="62"
+    r="55"
+    fill="url(#v43MoonGlow)"
+    class="v43-breathe"
+/>
+
+<path
+    d="M854 27
+       A36 36 0 1 0 875 87
+       A34 34 0 0 1 854 27Z"
+    fill="#B51E3A"
+/>
+
+<!-- Headquarters -->
+
+<g transform="translate(747 75)">
+
+    {ccg_tower()}
+
+    <text
+        x="54" y="50"
+        text-anchor="middle"
+        style="font-family:monospace;
+               font-size:12px;
+               letter-spacing:2px;
+               font-weight:bold;
+               fill:#B8CCEB">
+        CCG
+    </text>
+
+    <rect
+        x="45" y="0"
+        width="3" height="3"
+        fill="#E34755"
+        class="v43-led"
+    />
+
+    <rect
+        x="60" y="4"
+        width="3" height="3"
+        fill="#E34755"
+        class="v43-led"
+        style="animation-delay:-1.5s"
+    />
+
+</g>
+
+<!-- Mist -->
+
+<g class="v43-fog">
+
+    <path
+        d="M-100 184
+           Q120 160 300 183
+           T700 175
+           T1300 181
+           V208H-100Z"
+        fill="#5878A3"
+    />
+
+    <path
+        d="M-100 248
+           Q190 218 410 244
+           T810 234
+           T1400 247
+           V269H-100Z"
+        fill="#354F7B"
+    />
+
+</g>
+
+<!-- Neon sign -->
+
+<g class="v43-neon">
+
+    <rect
+        x="342" y="204"
+        width="19" height="66"
+        fill="#300B1C"
+        stroke="#8B2035"
+    />
+
+    <text
+        x="351" y="222"
+        text-anchor="middle"
+        style="font-size:13px;
+               fill:#E34755">
+        東
+    </text>
+
+    <text
+        x="351" y="240"
+        text-anchor="middle"
+        style="font-size:13px;
+               fill:#E34755">
+        京
+    </text>
+
+    <text
+        x="351" y="258"
+        text-anchor="middle"
+        style="font-size:13px;
+               fill:#E34755">
+        夜
+    </text>
+
+</g>
+"""
+
+# Rooftop rain splashes
+
+splashes = []
+
+rng = random.Random(430)
+
+for i in range(44):
+    x = rng.randint(5, 860)
+    y = rng.randint(342, 395)
+
+    splashes.append(
+        f'<path d="M{x} {y}l-3 -3'
+        f'M{x+2} {y}l3 -2" '
+        'stroke="#7899C6" '
+        'stroke-width="1.5" '
+        'fill="none" '
+        'class="v43-splash" '
+        f'style="animation-delay:-{rng.uniform(0,3):.2f}s"/>'
+    )
+
+if "<!-- Distant clouds -->" in footer:
+    footer = footer.replace(
+        "<!-- Distant clouds -->",
+        nocturne_city + "\n<!-- Distant clouds -->",
+        1
+    )
+else:
+    footer = append(
+        footer,
+        nocturne_city
+    )
+
+footer = append(
+    footer,
+    "".join(splashes)
+)
+
+write("footer", footer)
+
+
+# ============================================================
+# CHAPTER DIVIDERS
+# ============================================================
+
+def divider(name, kind):
+    svg = read(name)
+
+    match = re.search(
+        r'viewBox="0 0 ([\d.]+) ([\d.]+)"',
+        svg
+    )
+
+    if not match:
+        return
+
+    w = int(float(match.group(1)))
+    h = int(float(match.group(2)))
+
+    new_height = h + 38
+
+    svg = svg.replace(
+        f'viewBox="0 0 {w} {h}"',
+        f'viewBox="0 0 {w} {new_height}"',
+        1
+    )
+
+    svg = svg.replace(
+        f'height="{h}"',
+        f'height="{new_height}"',
+        1
+    )
+
+    mid = w / 2
+    y = h + 19
+
+    result = [
+        f'<path d="M40 {y}H{mid-49}'
+        f'M{mid+49} {y}H{w-40}" '
+        'stroke="#293652" '
+        'stroke-width="1" '
+        'opacity=".65"/>'
+    ]
+
+    if kind == "chain":
+        for offset in [-31, -17, 17, 31]:
+            result.append(
+                f'<ellipse cx="{mid+offset}" '
+                f'cy="{y}" '
+                'rx="9" ry="4" '
+                'stroke="#61799D" '
+                'stroke-width="1.7" '
+                'fill="none"/>'
+            )
+
+        result.append(
+            f'<path d="M{mid+3} {y-8}'
+            'l-7 8h6l-6 8" '
+            'fill="none" stroke="#A51D38" '
+            'stroke-width="2"/>'
+        )
+
+    elif kind == "network":
+        result.append(
+            f'<path d="M{mid-45} {y}'
+            'h18l7 -7l8 14l8 -20'
+            'l9 21l8 -8h32" '
+            'fill="none" stroke="#7899C6" '
+            'stroke-width="2" '
+            'class="v43-breathe"/>'
+        )
+
+    elif kind == "petals":
+        for i in range(7):
+            px = mid - 31 + i*10
+
+            result.append(
+                f'<path d="M{px} {y}'
+                'l4 -4l3 2l-5 5Z" '
+                'fill="#A51D38" '
+                'class="v43-star" '
+                f'style="animation-delay:-{i*.6}s"/>'
+            )
+
+    elif kind == "stars":
+        for i in range(5):
+            px = mid - 30 + i*15
+
+            result.append(
+                f'<path d="M{px} {y-4}'
+                'l1 3l3 1l-3 1l-1 3'
+                'l-1 -3l-3 -1l3 -1Z" '
+                'fill="#A7BBDC" '
+                'class="v43-star" '
+                f'style="animation-delay:-{i}s"/>'
+            )
+
+    write(
+        name,
+        append(svg, "".join(result))
+    )
+
+
+divider("profile", "chain")
+divider("education", "stars")
+divider("technical", "network")
+divider("activity", "petals")
+
+
+# ============================================================
+# NOCTURNE VALIDATION
+# ============================================================
+
+for file in sorted(ROOT.glob("*.svg")):
+    ET.parse(file)
+
+    print(
+        f"[NOCTURNE] {file.name} "
+        f"{file.stat().st_size / 1024:.1f} KB"
+    )
+
+print("=" * 60)
+print("SILVER RAIN V4.3")
+print("NOCTURNE")
+print("Midnight animation layer generated.")
+print("=" * 60)
