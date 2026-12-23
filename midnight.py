@@ -4170,3 +4170,66 @@ print("SILVER RAIN V4.3")
 print("NOCTURNE")
 print("Midnight animation layer generated.")
 print("=" * 60)
+
+
+# ============================================================
+# SILVER RAIN — CONTENT BASED CACHE BUSTING
+# ============================================================
+
+import hashlib
+import shutil
+
+readme_path = Path("README.md")
+readme = readme_path.read_text(encoding="utf-8")
+
+cache_directory = ROOT / "rendered"
+cache_directory.mkdir(exist_ok=True)
+
+active_files = set()
+
+for file in sorted(ROOT.glob("*.svg")):
+    content = file.read_bytes()
+
+    fingerprint = hashlib.sha256(
+        content
+    ).hexdigest()[:12]
+
+    filename = f"{file.stem}-{fingerprint}.svg"
+
+    destination = cache_directory / filename
+
+    shutil.copyfile(file, destination)
+
+    active_files.add(filename)
+
+    pattern = (
+        re.escape(f"./assets/svg/{file.name}")
+        + r'(?:\?[^"\s]*)?'
+    )
+
+    readme = re.sub(
+        pattern,
+        f"./assets/svg/rendered/{filename}",
+        readme
+    )
+
+    print(f"[CACHE] {file.name} -> {filename}")
+
+# Remove obsolete generated versions
+
+for old_file in cache_directory.glob("*.svg"):
+    if (
+        old_file.name not in active_files
+        and re.fullmatch(
+            r".+-[0-9a-f]{12}\.svg",
+            old_file.name
+        )
+    ):
+        old_file.unlink()
+
+readme_path.write_text(
+    readme,
+    encoding="utf-8"
+)
+
+print("Content-based cache busting completed.")
