@@ -159,41 +159,13 @@
       IN PROGRESS
     </text>
           
-      <path
-        d="M460 34 l10 -15"
-        stroke="#293652"
-        stroke-width="1.5"
-      />
-      <path
-        d="M471 34 l10 -15"
-        stroke="#293652"
-        stroke-width="1.5"
-      />
-      <path
-        d="M482 34 l10 -15"
-        stroke="#293652"
-        stroke-width="1.5"
-      />
-      <path
-        d="M493 34 l10 -15"
-        stroke="#293652"
-        stroke-width="1.5"
-      />
-      <path
-        d="M504 34 l10 -15"
-        stroke="#293652"
-        stroke-width="1.5"
-      />
-      <path
-        d="M515 34 l10 -15"
-        stroke="#293652"
-        stroke-width="1.5"
-      />
-      <path
-        d="M526 34 l10 -15"
-        stroke="#293652"
-        stroke-width="1.5"
-      />
+      
+      
+      
+      
+      
+      
+      
           
     <text
       x="30"
@@ -372,4 +344,275 @@
 }
 
 </style>
-</svg>
+
+<style>
+
+.edge {
+    animation: none !important;
+    stroke: #293652 !important;
+    stroke-dasharray: none !important;
+    stroke-width: 1.5 !important;
+}
+
+.corner-light {
+    animation: cornerPulse 11s ease-in-out infinite;
+}
+
+@keyframes cornerPulse {
+    0%, 100% {
+        opacity: .25;
+    }
+
+    45% {
+        opacity: .45;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    58% {
+        opacity: .35;
+    }
+}
+
+.dissolve {
+    opacity: 0;
+    animation: dissolve 9s ease-in-out infinite;
+}
+
+@keyframes dissolve {
+    0%, 70% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+
+    78% {
+        opacity: .85;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-8px, -19px);
+    }
+}
+
+.float-item {
+    animation: itemFloat 6s ease-in-out infinite;
+}
+
+@keyframes itemFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+.gold-pulse {
+    animation: goldPulse 5s ease-in-out infinite;
+}
+
+@keyframes goldPulse {
+    0%, 100% {
+        opacity: .55;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.blink {
+    animation: blink 2.2s steps(1) infinite;
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: .15; }
+}
+
+.rotate-item {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: rotateItem 7s linear infinite;
+}
+
+@keyframes rotateItem {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.bell-shake {
+    transform-box: fill-box;
+    transform-origin: top center;
+    animation: bellShake 14s ease infinite;
+}
+
+@keyframes bellShake {
+    0%, 88%, 100% {
+        transform: rotate(0);
+    }
+
+    90%, 94% {
+        transform: rotate(-6deg);
+    }
+
+    92%, 96% {
+        transform: rotate(6deg);
+    }
+}
+
+.avatar-original {
+    animation: originalPixelMode 20s infinite !important;
+}
+
+@keyframes originalPixelMode {
+    0%, 40%, 84%, 100% {
+        opacity: 1;
+    }
+
+    42%, 82% {
+        opacity: 0;
+    }
+}
+
+.pixel16 {
+    animation: pixel16 20s infinite;
+}
+
+.pixel32 {
+    animation: pixel32 20s infinite;
+}
+
+.pixel64 {
+    animation: pixel64 20s infinite;
+}
+
+@keyframes pixel16 {
+    0%, 40%, 47%, 100% {
+        opacity: 0;
+    }
+
+    41%, 46% {
+        opacity: 1;
+    }
+}
+
+@keyframes pixel32 {
+    0%, 45%, 53%, 100% {
+        opacity: 0;
+    }
+
+    47%, 52% {
+        opacity: 1;
+    }
+}
+
+@keyframes pixel64 {
+    0%, 51%, 84%, 100% {
+        opacity: 0;
+    }
+
+    53%, 82% {
+        opacity: 1;
+    }
+}
+
+.rgb-red {
+    animation: rgbRed 19s infinite;
+}
+
+.rgb-blue {
+    animation: rgbBlue 19s infinite;
+}
+
+@keyframes rgbRed {
+    0%, 91%, 95%, 100% {
+        opacity: 0;
+    }
+
+    92% {
+        opacity: .55;
+        transform: translateX(5px);
+    }
+
+    94% {
+        opacity: .2;
+        transform: translateX(-4px);
+    }
+}
+
+@keyframes rgbBlue {
+    0%, 91%, 95%, 100% {
+        opacity: 0;
+    }
+
+    92% {
+        opacity: .5;
+        transform: translateX(-5px);
+    }
+
+    94% {
+        opacity: .2;
+        transform: translateX(4px);
+    }
+}
+
+.scanline {
+    animation: scanline 4s linear infinite;
+}
+
+@keyframes scanline {
+    0% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+
+    20%, 80% {
+        opacity: .35;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+.metal-shine {
+    animation: metallic 12s infinite;
+}
+
+@keyframes metallic {
+    0%, 75%, 100% { opacity: 0; }
+    80% { opacity: .8; }
+    86% { opacity: .15; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+    }
+
+    .pixel16, .pixel32, .pixel64,
+    .rgb-red, .rgb-blue, .dissolve {
+        opacity: 0 !important;
+    }
+
+    .avatar-original {
+        opacity: 1 !important;
+    }
+}
+
+</style>
+<g class="corner-light" style="animation-delay:-2.04s" stroke="#A7BBDC" stroke-width="2" fill="none"><path d="M12 30V12H42"/><path d="M548 12H563"/><path d="M12 196V204"/><path d="M548 220H578V195"/></g><rect x="110" y="224" width="3" height="6" fill="#415574" opacity=".25"/><rect x="333" y="224" width="2" height="6" fill="#415574" opacity=".25"/><rect x="330" y="224" width="2" height="4" fill="#415574" opacity=".25"/><rect x="394" y="4" width="3" height="3" fill="#415574" opacity=".25"/><rect x="58" y="224" width="2" height="5" fill="#415574" opacity=".25"/><rect x="124" y="4" width="3" height="6" fill="#415574" opacity=".25"/><rect x="200" y="4" width="3" height="2" fill="#415574" opacity=".25"/><rect x="41" y="4" width="3" height="4" fill="#415574" opacity=".25"/><rect x="233" y="4" width="1" height="5" fill="#415574" opacity=".25"/><rect x="92" y="4" width="1" height="2" fill="#415574" opacity=".25"/><rect x="265" y="4" width="1" height="6" fill="#415574" opacity=".25"/><rect x="461" y="4" width="2" height="4" fill="#415574" opacity=".25"/><rect x="361" y="224" width="1" height="6" fill="#415574" opacity=".25"/><rect x="397" y="224" width="2" height="4" fill="#415574" opacity=".25"/><rect x="560" y="224" width="2" height="6" fill="#415574" opacity=".25"/><rect x="73" y="224" width="2" height="6" fill="#415574" opacity=".25"/><rect x="526" y="224" width="3" height="3" fill="#415574" opacity=".25"/><rect x="282" y="4" width="2" height="2" fill="#415574" opacity=".25"/><rect x="428" y="224" width="1" height="2" fill="#415574" opacity=".25"/><rect x="174" y="4" width="1" height="6" fill="#415574" opacity=".25"/><rect x="324" y="4" width="3" height="3" fill="#415574" opacity=".25"/><rect x="373" y="224" width="2" height="5" fill="#415574" opacity=".25"/><rect x="138" y="224" width="1" height="4" fill="#415574" opacity=".25"/><rect x="527" y="4" width="2" height="2" fill="#415574" opacity=".25"/><rect x="518" y="224" width="1" height="2" fill="#415574" opacity=".25"/><rect x="174" y="224" width="3" height="6" fill="#415574" opacity=".25"/><rect x="554" y="222" width="3" height="3" fill="#A7BBDC" class="dissolve" style="animation-delay:-2.83s"/><rect x="538" y="223" width="2" height="2" fill="#A7BBDC" class="dissolve" style="animation-delay:-2.73s"/><rect x="544" y="222" width="4" height="4" fill="#A7BBDC" class="dissolve" style="animation-delay:-1.76s"/><rect x="509" y="215" width="2" height="2" fill="#A7BBDC" class="dissolve" style="animation-delay:-0.78s"/><rect x="551" y="212" width="4" height="4" fill="#A7BBDC" class="dissolve" style="animation-delay:-1.51s"/><rect x="538" y="217" width="2" height="2" fill="#A7BBDC" class="dissolve" style="animation-delay:-0.44s"/><rect x="511" y="216" width="3" height="3" fill="#A7BBDC" class="dissolve" style="animation-delay:-7.77s"/><rect x="497" y="216" width="4" height="4" fill="#A7BBDC" class="dissolve" style="animation-delay:-5.43s"/>
+    <g transform="translate(515 10)">
+        <g class="float-item">
+            <g transform="translate(0 0) scale(1.6)" shape-rendering="crispEdges"><path fill="#e8eaf0" fill-opacity="1.0" d="M2 5h2v1H2ZM28 5h2v1H28ZM2 6h1v1H2ZM4 6h4v1H4ZM24 6h4v1H24ZM29 6h1v1H29ZM2 7h1v1H2ZM8 7h4v1H8ZM20 7h4v1H20ZM29 7h1v1H29ZM2 8h1v1H2ZM12 8h3v1H12ZM18 8h2v1H18ZM29 8h1v1H29ZM2 9h1v1H2ZM15 9h1v1H15ZM17 9h1v1H17ZM29 9h1v1H29ZM2 10h1v1H2ZM15 10h1v1H15ZM29 10h1v1H29ZM2 11h1v1H2ZM29 11h1v1H29ZM2 12h1v1H2ZM29 12h1v1H29ZM2 13h1v1H2ZM29 13h1v1H29ZM2 14h1v1H2ZM29 14h1v1H29ZM2 15h1v1H2ZM29 15h1v1H29ZM2 16h1v1H2ZM29 16h1v1H29ZM2 17h1v1H2ZM29 17h1v1H29ZM2 18h1v1H2ZM29 18h1v1H29ZM2 19h1v1H2ZM29 19h1v1H29ZM2 20h1v1H2ZM29 20h1v1H29ZM2 21h1v1H2ZM29 21h1v1H29ZM2 22h1v1H2ZM29 22h1v1H29ZM2 23h1v1H2ZM29 23h1v1H29ZM2 24h1v1H2ZM29 24h1v1H29ZM2 25h3v1H2ZM28 25h2v1H28ZM5 26h4v1H5ZM24 26h4v1H24ZM9 27h4v1H9ZM20 27h4v1H20ZM13 28h3v1H13ZM18 28h2v1H18Z"/><path fill="#8a9db9" fill-opacity="1.0" d="M3 6h1v1H3ZM28 6h1v1H28ZM3 7h5v1H3ZM24 7h5v1H24ZM3 8h9v1H3ZM20 8h9v1H20ZM3 9h12v1H3ZM18 9h11v1H18ZM3 10h12v1H3ZM18 10h11v1H18ZM3 11h2v1H3ZM7 11h9v1H7ZM18 11h7v1H18ZM27 11h2v1H27ZM3 12h4v1H3ZM11 12h5v1H11ZM18 12h3v1H18ZM25 12h4v1H25ZM3 13h8v1H3ZM13 13h3v1H13ZM18 13h1v1H18ZM21 13h8v1H21ZM3 14h13v1H3ZM18 14h11v1H18ZM3 15h2v1H3ZM7 15h9v1H7ZM18 15h7v1H18ZM27 15h2v1H27ZM3 16h4v1H3ZM11 16h5v1H11ZM18 16h3v1H18ZM25 16h4v1H25ZM3 17h8v1H3ZM13 17h3v1H13ZM18 17h1v1H18ZM21 17h8v1H21ZM3 18h13v1H3ZM18 18h11v1H18ZM3 19h2v1H3ZM7 19h9v1H7ZM18 19h7v1H18ZM27 19h2v1H27ZM3 20h4v1H3ZM11 20h5v1H11ZM18 20h3v1H18ZM25 20h4v1H25ZM3 21h8v1H3ZM13 21h3v1H13ZM18 21h1v1H18ZM21 21h8v1H21ZM3 22h13v1H3ZM18 22h11v1H18ZM3 23h2v1H3ZM7 23h9v1H7ZM18 23h7v1H18ZM27 23h2v1H27ZM3 24h4v1H3ZM11 24h5v1H11ZM18 24h3v1H18ZM25 24h4v1H25ZM5 25h6v1H5ZM13 25h3v1H13ZM18 25h1v1H18ZM21 25h7v1H21ZM9 26h7v1H9ZM18 26h6v1H18ZM13 27h3v1H13ZM18 27h2v1H18Z"/><path fill="#293652" fill-opacity="1.0" d="M16 10h2v1H16ZM16 11h2v1H16ZM16 12h2v1H16ZM16 13h2v1H16ZM16 14h2v1H16ZM16 15h2v1H16ZM16 16h2v1H16ZM16 17h2v1H16ZM16 18h2v1H16ZM16 19h2v1H16ZM16 20h2v1H16ZM16 21h2v1H16ZM16 22h2v1H16ZM16 23h2v1H16ZM16 24h2v1H16ZM16 25h2v1H16ZM16 26h2v1H16ZM16 27h2v1H16ZM16 28h2v1H16Z"/><path fill="#354461" fill-opacity="1.0" d="M5 11h2v1H5ZM25 11h2v1H25ZM7 12h4v1H7ZM21 12h4v1H21ZM11 13h2v1H11ZM19 13h2v1H19ZM5 15h2v1H5ZM25 15h2v1H25ZM7 16h4v1H7ZM21 16h4v1H21ZM11 17h2v1H11ZM19 17h2v1H19ZM5 19h2v1H5ZM25 19h2v1H25ZM7 20h4v1H7ZM21 20h4v1H21ZM11 21h2v1H11ZM19 21h2v1H19ZM5 23h2v1H5ZM25 23h2v1H25ZM7 24h4v1H7ZM21 24h4v1H21ZM11 25h2v1H11ZM19 25h2v1H19Z"/></g>
+            
+        </g>
+    </g>
+    </svg>
