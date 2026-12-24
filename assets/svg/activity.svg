@@ -1420,12 +1420,19 @@
       fill="#E8EAF0"
       class="cell"
     />
+    <rect
+      x="755" y="203"
+      width="23" height="23"
+      rx="3"
+      fill="#263B61"
+      class="cell"
+    />
     <text
       x="830"
       y="122"
       font-size="24"
       class="">
-      Current   1 days
+      Current   2 days
     </text>
     <text
       x="830"
@@ -1439,7 +1446,7 @@
       y="258"
       font-size="24"
       class="">
-      12 months   75
+      12 months   77
     </text>
         </g>
       </g>
