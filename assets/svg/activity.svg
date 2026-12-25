@@ -1427,6 +1427,13 @@
       fill="#263B61"
       class="cell"
     />
+    <rect
+      x="755" y="233"
+      width="23" height="23"
+      rx="3"
+      fill="#101A30"
+      class="cell"
+    />
     <text
       x="830"
       y="122"

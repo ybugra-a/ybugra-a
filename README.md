@@ -22,6 +22,6 @@
 
 <img src="./assets/svg/rendered/languages-b7280e0e880e.svg" alt="Repository Languages" width="100%">
 
-<img src="./assets/svg/rendered/activity-3e5b509cf0c2.svg" alt="Contribution Activity" width="100%">
+<img src="./assets/svg/rendered/activity-0425bf00fac3.svg" alt="Contribution Activity" width="100%">
 
 <img src="./assets/svg/rendered/footer-87dc23604dda.svg" alt="It&apos;s only the rain, devils never cry." width="100%">
