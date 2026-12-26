@@ -1434,12 +1434,19 @@
       fill="#101A30"
       class="cell"
     />
+    <rect
+      x="755" y="263"
+      width="23" height="23"
+      rx="3"
+      fill="#101A30"
+      class="cell"
+    />
     <text
       x="830"
       y="122"
       font-size="24"
       class="">
-      Current   2 days
+      Current   0 days
     </text>
     <text
       x="830"
