@@ -549,7 +549,7 @@
       x="233" y="233"
       width="23" height="23"
       rx="3"
-      fill="#101A30"
+      fill="#5275A3"
       class="cell"
     />
     <rect
@@ -570,7 +570,7 @@
       x="262" y="113"
       width="23" height="23"
       rx="3"
-      fill="#101A30"
+      fill="#263B61"
       class="cell"
     />
     <rect
@@ -598,7 +598,7 @@
       x="262" y="233"
       width="23" height="23"
       rx="3"
-      fill="#5275A3"
+      fill="#263B61"
       class="cell"
     />
     <rect
@@ -619,7 +619,7 @@
       x="291" y="113"
       width="23" height="23"
       rx="3"
-      fill="#263B61"
+      fill="#101A30"
       class="cell"
     />
     <rect
@@ -647,7 +647,7 @@
       x="291" y="233"
       width="23" height="23"
       rx="3"
-      fill="#263B61"
+      fill="#101A30"
       class="cell"
     />
     <rect
@@ -913,7 +913,7 @@
       x="465" y="113"
       width="23" height="23"
       rx="3"
-      fill="#101A30"
+      fill="#5275A3"
       class="cell"
     />
     <rect
@@ -941,7 +941,7 @@
       x="465" y="233"
       width="23" height="23"
       rx="3"
-      fill="#101A30"
+      fill="#5275A3"
       class="cell"
     />
     <rect
@@ -962,7 +962,7 @@
       x="494" y="113"
       width="23" height="23"
       rx="3"
-      fill="#5275A3"
+      fill="#101A30"
       class="cell"
     />
     <rect
@@ -990,7 +990,7 @@
       x="494" y="233"
       width="23" height="23"
       rx="3"
-      fill="#5275A3"
+      fill="#101A30"
       class="cell"
     />
     <rect
@@ -1368,14 +1368,14 @@
       x="726" y="173"
       width="23" height="23"
       rx="3"
-      fill="#101A30"
+      fill="#E8EAF0"
       class="cell"
     />
     <rect
       x="726" y="203"
       width="23" height="23"
       rx="3"
-      fill="#101A30"
+      fill="#263B61"
       class="cell"
     />
     <rect
@@ -1394,48 +1394,6 @@
     />
     <rect
       x="755" y="83"
-      width="23" height="23"
-      rx="3"
-      fill="#101A30"
-      class="cell"
-    />
-    <rect
-      x="755" y="113"
-      width="23" height="23"
-      rx="3"
-      fill="#101A30"
-      class="cell"
-    />
-    <rect
-      x="755" y="143"
-      width="23" height="23"
-      rx="3"
-      fill="#101A30"
-      class="cell"
-    />
-    <rect
-      x="755" y="173"
-      width="23" height="23"
-      rx="3"
-      fill="#E8EAF0"
-      class="cell"
-    />
-    <rect
-      x="755" y="203"
-      width="23" height="23"
-      rx="3"
-      fill="#263B61"
-      class="cell"
-    />
-    <rect
-      x="755" y="233"
-      width="23" height="23"
-      rx="3"
-      fill="#101A30"
-      class="cell"
-    />
-    <rect
-      x="755" y="263"
       width="23" height="23"
       rx="3"
       fill="#101A30"
